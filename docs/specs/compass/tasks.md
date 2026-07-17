@@ -1,0 +1,79 @@
+<!-- Tasks for compass v1. Each task: id, one-line intent, deps, satisfies (req IDs), status.
+     Status: todo | doing | done. Ordered by build-order (COMPASS-PLAN §Build order steps 4-7).
+     Traceability: every requirement should appear under at least one task's "satisfies". -->
+
+# Compass v1 — tasks
+
+## Phase A — scaffold: structure, schemas, templates (build-order step 4)
+
+- A1 · todo · Author 8 templates under `templates/`, each with its budget as a top comment.
+  deps: — · satisfies: DELIV-1, DELIV-2, CONV-4
+- A2 · todo · Define `journal.yaml` skeleton (all fields per STATE-1) + `learning.yaml` skeleton (STATE-3).
+  deps: A1 · satisfies: STATE-1, STATE-1b, STATE-3, STATE-6
+- A3 · todo · Define `.tracker.yaml` schema (per-concept status/parents/siblings/seen_in/last_touched/note-path + case_studies index).
+  deps: — · satisfies: STATE-4, STATE-5
+- A4 · todo · Define global `~/.claude/compass/config.yaml` schema (vaults registry, projects registry, model_hints tiers).
+  deps: — · satisfies: CONFIG-1, HINT-1
+- A5 · todo · Define path abstraction (stage definitions + state schema) as the pluggable interface both paths implement.
+  deps: A2 · satisfies: PATH-1, PATH-2
+- A6 · todo · Encode SDLC + learning stage sequences as path definitions.
+  deps: A5 · satisfies: PATH-3, PATH-4, PATH-5
+
+## Phase B — plumbing commands: init, vault-init, status (build-order step 5a)
+
+- B1 · todo · `/compass-init`: create `docs/specs/` + `docs/adr/`, inject CLAUDE.md standing rules, register project globally.
+  deps: A2, A4 · satisfies: CMD-1, INIT-1, INIT-2, CONFIG-2
+- B2 · todo · Uninitialized-repo handling: any command offers init, never errors.
+  deps: B1 · satisfies: INIT-3
+- B3 · todo · `/compass-vault-init <path>`: scaffold vault (folders, tracker, README-MOC, git init); lazy tracker.
+  deps: A3, A1 · satisfies: CMD-2, VAULT-1, VAULT-2, VAULT-5, VAULT-6
+- B4 · todo · `/status`: active features+stages, learning horizon, stale concepts, parked items, open questions.
+  deps: A2, A3 · satisfies: CMD-3
+- B5 · todo · Model-hint tips: one-line suggestion on tier mismatch, once/session, never auto-switch.
+  deps: A4 · satisfies: HINT-2, HINT-3, HINT-4, HINT-5
+
+## Phase C — SDLC path commands (build-order step 5b)
+
+- C1 · todo · `/brainstorm <idea>`: discovery, ends proposing requirements.
+  deps: A6 · satisfies: CMD-4
+- C2 · todo · `/spec <feature>`: requirements → ADRs → tasks, approval gate between each, stage read from journal.yaml.
+  deps: A6, C1 · satisfies: CMD-5, STATE-2, CONV-2
+- C3 · todo · `/build`: execute next task(s), show evidence, update state; resumes inherently from journal.yaml.
+  deps: A6 · satisfies: CMD-6, CMD-10
+- C4 · todo · Open-questions gating: any stage appends; `blocking: true` blocks the gate; resolved kept as micro-decision.
+  deps: A2 · satisfies: STATE-7, STATE-8, STATE-9
+- C5 · todo · `/retro`: verify vs spec + learning gate, write retro doc, produce batched extraction proposals.
+  deps: A6, D-phase(E1) · satisfies: CMD-7, PATH-11
+
+## Phase D — learning path commands (build-order step 5c)
+
+- D1 · todo · `/learn <concept>`: start/resume learning loop from learning.yaml; project-independent.
+  deps: A6 · satisfies: CMD-8, CMD-10, PATH-12, PATH-6
+- D2 · todo · Learning stages behavior: ground Feynman gate, apply throwaway/no-ceremony, stretch harder-variant + spiral-back, consolidate recall + extract.
+  deps: D1 · satisfies: PATH-7, PATH-8, PATH-9, PATH-10
+- D3 · todo · `/park`: pause learning loop with a tracker entry.
+  deps: D1, A3 · satisfies: CMD-9
+- D4 · todo · No-vault degradation: SDLC skips extract with nudge; learning offers vault creation at consolidate.
+  deps: B3 · satisfies: VAULT-3, VAULT-4
+
+## Phase E — bridge + extractor (build-order steps 5d, 6)
+
+- E1 · todo · Extractor subagent: dedicated prompt + vault conventions, batched propose-and-approve, stub vs full note, fuzzy-match tracker keys, validate naming at propose, cannot touch product code.
+  deps: A1, A3 · satisfies: EXTRACT-1..EXTRACT-6, VAULT-7, VAULT-8, CONV-3, CONV-5
+- E2 · todo · Bridge learning→SDLC: graduate concept into feature with pre-filled learning_goals.
+  deps: C2, D1 · satisfies: BRIDGE-1
+- E3 · todo · Bridge SDLC→learning: mid-build gap logged as `status: seen` candidate, surfaced at retro, non-interrupting.
+  deps: C3, C5 · satisfies: BRIDGE-2, BRIDGE-3
+- E4 · todo · Enforce conventions globally: kebab-case/singular/aliases, tracker read-modify-write, two-repos ask-before-commit.
+  deps: A1 · satisfies: CONV-1, CONV-6, STATE-5
+
+## Phase F — dogfood (build-order step 7)
+
+- F1 · todo · Bump plugin.json 0.1.0 → 1.0.0 once all 9 commands + extractor are dogfood-verified.
+  deps: all above · satisfies: (versioning rule, CLAUDE.md)
+- F2 · todo · Dogfood on a first real project (TBD — not yet chosen); capture retro → v1.1 backlog.
+  deps: F1 · satisfies: (dogfooding loop)
+
+## Out of scope (v1) — no tasks
+
+- OUT-1..OUT-5 (spaced-repetition, extra vaults, extra paths, non-md/yaml UI, tracker concurrency) — deliberately unbuilt.

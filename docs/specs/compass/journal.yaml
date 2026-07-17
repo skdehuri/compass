@@ -4,12 +4,12 @@
 
 feature: compass
 entry_path: sdlc
-stage: design
+stage: tasks
 
 artifacts:
   requirements: docs/specs/compass/requirements.md
   adrs: docs/adr/     # adr-001..004 written; more as needed
-  tasks: null         # docs/specs/compass/tasks.md; pending — build-order step 3
+  tasks: docs/specs/compass/tasks.md   # drafted — awaiting human review
 
 tasks:
   current: []
@@ -21,9 +21,13 @@ tasks:
     - adopted docs/ artifact layout (docs/specs/<feature>/ + docs/adr/)
     - drafted requirements.md (EARS) — approved as-is at human review gate
     - wrote ADRs adr-001..004 (vaults-as-config, two-path+bridge, docs-layout, extraction-subagent)
+    - committed requirements + ADRs to plugin repo (a28181a)
+    - drafted tasks.md (phases A-F, traceable to req IDs) — awaiting human review
 
 decisions_log:
   - "Requirements.md approved as-is at review gate; advanced stage requirements -> design."
+  - "ADRs approved + committed (a28181a); advanced stage design -> tasks."
+  - "tasks.md organized in 6 phases (A scaffold, B plumbing cmds, C sdlc, D learning, E bridge+extractor, F dogfood) mapping build-order steps 4-7; every req ID traced to >=1 task."
   - "Wrote 4 ADRs: 001 vaults-as-config, 002 two-path+bridge, 003 artifact-layout-under-docs (was decisions_log/CLAUDE.md only; now durable ADR), 004 extraction-batched-subagent. Plan named only 001/002; 003/004 added as load-bearing decisions tasks depend on."
   - "Repo root IS the plugin (marketplace layout: .claude-plugin/plugin.json + commands/agents/templates at root)."
   - "Commit at gates, asking first (per two-repos rule)."
@@ -51,10 +55,14 @@ open_questions:
   - q: delete COMPASS-PLAN.md once superseded by requirements.md + ADRs + tasks
     raised_at: bootstrap
     blocking: false
+    resolved: "defer — spec artifacts now supersede it, but keep until Phase A confirms nothing else is needed from it; revisit at first implementation gate"
+  - q: pick a first real project to dogfood on (task F2). trading-screener was a plan placeholder; no project chosen yet — decide at Phase F.
+    raised_at: tasks
+    blocking: false
     resolved: null
   - q: where does learning.yaml live when /learn runs standalone (no project repo)? candidates — global ~/.claude/compass/learning/<concept>/ or the vault. resolve when learning path is built (build-order step 5)
     raised_at: planning
     blocking: false
     resolved: null
 
-next_action: human review of ADRs (adr-001..004); then build-order step 3 — tasks.md breakdown (gate)
+next_action: human review of tasks.md; then build-order step 4 — Phase A scaffold (templates, schemas, path abstraction)
