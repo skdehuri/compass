@@ -1,0 +1,57 @@
+# journal.yaml — per-feature state (position + running record of decisions/questions).
+# Feature #1: compass itself (dogfooding). Read on resume; update before ending a turn.
+# Schema: COMPASS-PLAN.md §State files.
+
+feature: compass
+entry_path: sdlc
+stage: requirements
+
+artifacts:
+  requirements: docs/specs/compass/requirements.md
+  adrs: docs/adr/     # dir (project-wide, globally numbered); pending — build-order step 2
+  tasks: null         # docs/specs/compass/tasks.md; pending — build-order step 3
+
+tasks:
+  current: []
+  completed:
+    - bootstrap repo (git init, .gitignore)
+    - plugin skeleton (.claude-plugin/plugin.json v0.1.0, commands/agents/templates dirs)
+    - CLAUDE.md standing rules + dogfood loop
+    - journal.yaml (this file)
+    - adopted docs/ artifact layout (docs/specs/<feature>/ + docs/adr/)
+    - drafted requirements.md (EARS) — awaiting human review
+
+decisions_log:
+  - "Repo root IS the plugin (marketplace layout: .claude-plugin/plugin.json + commands/agents/templates at root)."
+  - "Commit at gates, asking first (per two-repos rule)."
+  - "Session 1 scope = bootstrap + requirements draft, stop at human review gate."
+  - "Renamed per-feature state file pipeline.yaml -> journal.yaml (chronological record of position + decisions, not just a stage pipeline)."
+  - "Versioning: hold plugin.json at 0.1.0 through v1 dev; single jump to 1.0.0 when full v1 dogfood-verified."
+  - "Artifact layout (structure B, confirmed): ALL feature artifacts live under docs/ (not .claude/). Per-feature files at docs/specs/<feature>/ (journal.yaml, requirements.md, tasks.md, retro.md); ADRs project-wide at docs/adr/adr-NNN-slug.md. docs/ stays open for other categories (guides/, api/). Repo .claude/ holds no state."
+  - "learning.yaml location: docs/learning/<concept>/learning.yaml (mirrors docs/specs/<feature>/) when learning runs inside a project. Keeps transient round state OUT of the vault (vault stays de-contextualized; only extracted concept note + .tracker.yaml entry flow in)."
+
+learning_goals:
+  - concept: claude-code-plugin-architecture
+    why: building compass requires understanding plugin manifest, commands, agents, templates layout
+  - concept: ears-requirements-authoring
+    why: requirements.md must be EARS-form; first time authoring to this discipline
+
+open_questions:
+  - q: marketplace name collision check for "compass"
+    raised_at: discovery
+    blocking: false
+    resolved: null
+  - q: exact CLAUDE.md standing-rules wording injected by /compass-init
+    raised_at: planning
+    blocking: false
+    resolved: proposed  # draft lives in this repo's CLAUDE.md; confirm before wiring into /compass-init
+  - q: delete COMPASS-PLAN.md once superseded by requirements.md + ADRs + tasks
+    raised_at: bootstrap
+    blocking: false
+    resolved: null
+  - q: where does learning.yaml live when /learn runs standalone (no project repo)? candidates — global ~/.claude/compass/learning/<concept>/ or the vault. resolve when learning path is built (build-order step 5)
+    raised_at: planning
+    blocking: false
+    resolved: null
+
+next_action: human review of requirements.md

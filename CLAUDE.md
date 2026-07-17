@@ -1,0 +1,30 @@
+# CLAUDE.md — compass
+
+Standing rules for working in this repo. Read this and the current source-of-truth before any work.
+
+## Source of truth
+
+- **[COMPASS-PLAN.md](COMPASS-PLAN.md)** is the source of truth for the design **until** `requirements.md` + ADRs + task breakdown fully supersede it. At that point COMPASS-PLAN.md is **deleted** (tracked as an open question in the journal). Until then, read it fully before any work.
+
+## Dogfooding loop
+
+compass is feature #1 of its own pipeline. It steers its own construction.
+
+- **On resume**, read `docs/specs/compass/journal.yaml` to recover stage, next action, decisions, and open questions.
+- **Before ending a turn** in which you completed tasks or made decisions, update `journal.yaml`: advance `stage`/`next_action`, append to `decisions_log` (big → ADR ref, small → one line), append/resolve `open_questions`.
+- Do not silently decide an ambiguity — record it in `open_questions` (`{q, raised_at, blocking, resolved}`); gates block only on `blocking: true`.
+
+## Conventions (the plugin will enforce these; apply them here too)
+
+- **Naming:** lowercase-kebab-case everywhere; singular preferred; no abbreviations as filenames (use frontmatter `aliases`). ADRs `adr-NNN-slug.md`, **never renumbered**.
+- **Artifact layout:** all feature artifacts live under `docs/` — per-feature files at `docs/specs/<feature>/` (journal.yaml, requirements.md, tasks.md, retro.md); ADRs project-wide at `docs/adr/`. The repo's `.claude/` holds no feature state.
+- **Doc budgets (hard):** requirements = EARS bullets only · ADR ≤ 1pg (Nygard: context/decision/alternatives 1–2 lines each, consequences) · retro ½pg bullets · concept ½pg · case study 1pg · MOC = links + 1 line each.
+- **De-contextualization:** vault notes stand alone — no session references.
+
+## Versioning
+
+- `.claude-plugin/plugin.json` holds at **0.1.0** through all of v1 development. Single bump to **1.0.0** when the full v1 (all 9 commands + extractor subagent) is dogfood-verified. No intermediate version bumps.
+
+## Two repos, two histories
+
+- The plugin repo and any vault are separate repos with separate histories. **Never mix commits.** Always ask before committing to either.

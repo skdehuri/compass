@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+Icon?
+
+# editor / scratch
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# NOTE: docs/ (specs + adr) is intentionally tracked — it holds the dogfood journal and artifacts.
