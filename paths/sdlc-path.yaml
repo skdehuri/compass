@@ -1,0 +1,45 @@
+# SDLC path definition (A6). Conforms to paths/path-schema.md.
+# Design stage produces ADRs only — no separate HLD/LLD (PATH-4).
+
+name: sdlc
+state_file: journal.yaml
+stages:
+  - name: discovery
+    produces: []
+    gate: approval          # brainstorm ends proposing requirements (CMD-4)
+    notes: explore the idea; end by proposing requirements
+
+  - name: requirements
+    produces: [requirements.md]
+    gate: approval
+    notes: EARS bullets only
+
+  - name: design
+    produces: [adr]         # ADRs only (PATH-4)
+    gate: approval
+    notes: one ADR per load-bearing decision; Nygard form, ≤1pg
+
+  - name: tasks
+    produces: [tasks.md]
+    gate: approval
+    notes: decompose into traceable, dependency-ordered tasks
+
+  - name: build
+    produces: [product-code, evidence]
+    gate: none
+    notes: execute next task(s) from journal; show evidence; update state (CMD-6)
+
+  - name: verify
+    produces: []
+    gate: learning-gate     # if learning_goals present, quiz/explain-back (PATH-11)
+    notes: verify behavior against spec
+
+  - name: deploy
+    produces: []
+    gate: none
+    notes: ship
+
+  - name: retro
+    produces: [retro.md, extraction-proposals]
+    gate: approval          # extraction is a batched propose-and-approve (EXTRACT-1)
+    notes: verify vs spec, run learning gate, batch extraction, surface seen candidates

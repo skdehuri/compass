@@ -4,12 +4,15 @@
 
 feature: compass
 entry_path: sdlc
-stage: tasks
+stage: build
 
 artifacts:
   requirements: docs/specs/compass/requirements.md
   adrs: docs/adr/     # adr-001..004 written; more as needed
-  tasks: docs/specs/compass/tasks.md   # drafted — awaiting human review
+  tasks: docs/specs/compass/tasks.md   # approved; Phase A done
+  templates: templates/                # 8 templates (A1/A2)
+  schemas: schemas/                    # tracker.yaml, config.yaml (A3/A4)
+  paths: paths/                        # path-schema.md + sdlc/learning defs (A5/A6)
 
 tasks:
   current: []
@@ -22,9 +25,13 @@ tasks:
     - drafted requirements.md (EARS) — approved as-is at human review gate
     - wrote ADRs adr-001..004 (vaults-as-config, two-path+bridge, docs-layout, extraction-subagent)
     - committed requirements + ADRs to plugin repo (a28181a)
-    - drafted tasks.md (phases A-F, traceable to req IDs) — awaiting human review
+    - drafted tasks.md (phases A-F, traceable to req IDs) — approved + committed (b0bc384)
+    - Phase A done: 8 templates (templates/), tracker+config schemas (schemas/), path abstraction + sdlc/learning defs (paths/)
 
 decisions_log:
+  - "tasks.md approved + committed (b0bc384); began implementation Phase A."
+  - "Directory homes: templates/ = the 8 DELIV-1 templates only; schemas/ = tracker+config (NOT templates, per DELIV-1 wording); paths/ = path abstraction + concrete path defs."
+  - "Removed templates/.gitkeep and docs/adr/.gitkeep now that those dirs hold real files."
   - "Requirements.md approved as-is at review gate; advanced stage requirements -> design."
   - "ADRs approved + committed (a28181a); advanced stage design -> tasks."
   - "tasks.md organized in 6 phases (A scaffold, B plumbing cmds, C sdlc, D learning, E bridge+extractor, F dogfood) mapping build-order steps 4-7; every req ID traced to >=1 task."
@@ -65,4 +72,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: human review of tasks.md; then build-order step 4 — Phase A scaffold (templates, schemas, path abstraction)
+next_action: Phase B — plumbing commands (/compass-init, /compass-vault-init, /status, model-hint tips)

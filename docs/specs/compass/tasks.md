@@ -6,17 +6,17 @@
 
 ## Phase A — scaffold: structure, schemas, templates (build-order step 4)
 
-- A1 · todo · Author 8 templates under `templates/`, each with its budget as a top comment.
+- A1 · done · Author 8 templates under `templates/`, each with its budget as a top comment.
   deps: — · satisfies: DELIV-1, DELIV-2, CONV-4
-- A2 · todo · Define `journal.yaml` skeleton (all fields per STATE-1) + `learning.yaml` skeleton (STATE-3).
+- A2 · done · Define `journal.yaml` skeleton (all fields per STATE-1) + `learning.yaml` skeleton (STATE-3).
   deps: A1 · satisfies: STATE-1, STATE-1b, STATE-3, STATE-6
-- A3 · todo · Define `.tracker.yaml` schema (per-concept status/parents/siblings/seen_in/last_touched/note-path + case_studies index).
+- A3 · done · Define `.tracker.yaml` schema (per-concept status/parents/siblings/seen_in/last_touched/note-path + case_studies index) at `schemas/tracker.yaml`.
   deps: — · satisfies: STATE-4, STATE-5
-- A4 · todo · Define global `~/.claude/compass/config.yaml` schema (vaults registry, projects registry, model_hints tiers).
+- A4 · done · Define global `~/.claude/compass/config.yaml` schema (vaults registry, projects registry, model_hints tiers) at `schemas/config.yaml`.
   deps: — · satisfies: CONFIG-1, HINT-1
-- A5 · todo · Define path abstraction (stage definitions + state schema) as the pluggable interface both paths implement.
+- A5 · done · Define path abstraction (stage definitions + state schema) as the pluggable interface both paths implement — `paths/path-schema.md`.
   deps: A2 · satisfies: PATH-1, PATH-2
-- A6 · todo · Encode SDLC + learning stage sequences as path definitions.
+- A6 · done · Encode SDLC + learning stage sequences as path definitions — `paths/sdlc-path.yaml`, `paths/learning-path.yaml`.
   deps: A5 · satisfies: PATH-3, PATH-4, PATH-5
 
 ## Phase B — plumbing commands: init, vault-init, status (build-order step 5a)

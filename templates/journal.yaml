@@ -1,0 +1,31 @@
+# BUDGET: skeleton — fill fields, keep it a state file not a diary.
+# Per-feature state. Lives at docs/specs/<feature>/journal.yaml (STATE-1, STATE-1b).
+# Read on resume; update before ending a turn in which tasks/decisions happened.
+
+feature: <feature-slug>
+entry_path: sdlc            # sdlc | learning
+stage: <stage>             # current stage in the path's sequence
+
+artifacts:
+  requirements: docs/specs/<feature>/requirements.md
+  adrs: docs/adr/          # project-wide dir; ADRs numbered globally
+  tasks: docs/specs/<feature>/tasks.md
+
+tasks:
+  current: []              # task ids in flight
+  completed: []            # short past-tense lines
+
+decisions_log:             # big decision -> "see adr-NNN"; small -> one line
+  - "<decision>"
+
+learning_goals:            # present -> enforces the learning gate at verify (PATH-11)
+  - concept: <concept-slug>
+    why: <1 line>
+
+open_questions:            # {q, raised_at, blocking, resolved}; any stage may append
+  - q: <question>
+    raised_at: <stage>
+    blocking: false        # true -> blocks the gate (STATE-8)
+    resolved: null         # null | "<resolution kept as micro-decision>"
+
+next_action: <the single next thing to do>

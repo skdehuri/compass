@@ -1,0 +1,20 @@
+# BUDGET: skeleton — transient round state, NOT vault content (STATE-3).
+# Per-concept round. Lives at docs/learning/<concept>/learning.yaml when run inside a project.
+# Kept out of the vault; only the extracted concept note + tracker entry flow into the vault.
+
+concept: <concept-slug>
+round: 1                    # increments each time the loop is re-entered
+step: frame                # frame | ground | apply | stretch | consolidate
+
+frame:
+  exit_criteria:           # what "done for now" looks like (set at frame, PATH-6)
+    - <criterion>
+  round_budget: <e.g. 3 sessions>
+
+stretch_levels_remaining: []   # harder variants still on offer (PATH-9)
+
+open_questions:            # {q, raised_at, blocking, resolved} — same schema as journal
+  - q: <question>
+    raised_at: <step>
+    blocking: false
+    resolved: null

@@ -1,0 +1,19 @@
+# SCHEMA: global config. Lives at ~/.claude/compass/config.yaml (CONFIG-1).
+# Created on first-ever run; vault path asked once (CONFIG-2).
+
+vaults:                      # registered vaults (VAULT-1). v1 ships one: learning.
+  <vault-name>:
+    path: <absolute path>
+    kind: learning           # the vault type; v1 supports learning only (VAULT-2)
+    # a vault = path + tracker + extraction-rules + templates; tracker created lazily
+
+projects:                    # registered by /compass-init (INIT-1)
+  <project-name>:
+    path: <absolute path>
+
+model_hints:                 # capability tiers, NOT model names (HINT-1)
+  # tiers: strong | mid | any. Suggested via one-line tip on mismatch, once/session,
+  # never auto-switched (HINT-2).
+  strong: [brainstorm, requirements, design, retro, extract, ground, stretch, risky]
+  mid: [build, apply]
+  any: [status]

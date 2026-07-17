@@ -1,0 +1,30 @@
+# Learning path definition (A6). Conforms to paths/path-schema.md.
+# Project-independent (PATH-12): runs with or without a host project.
+
+name: learning
+state_file: learning.yaml
+stages:
+  - name: frame
+    produces: []
+    gate: approval          # capture exit criteria + round budget (PATH-6)
+    notes: set exit criteria and a round budget
+
+  - name: ground
+    produces: []
+    gate: feynman-explain-back   # required before advancing (PATH-7)
+    notes: theory; explain it back in your own words
+
+  - name: apply
+    produces: [throwaway-code]
+    gate: none
+    notes: throwaway code, zero SDLC ceremony (PATH-8)
+
+  - name: stretch
+    produces: []
+    gate: none
+    notes: harder variant; may spiral back to ground (PATH-9)
+
+  - name: consolidate
+    produces: [extraction-proposals]
+    gate: recall-check      # recall check, then run extraction (PATH-10)
+    notes: recall check; batched extraction; offer vault creation if none (VAULT-4)
