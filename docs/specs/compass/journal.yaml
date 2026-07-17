@@ -4,11 +4,11 @@
 
 feature: compass
 entry_path: sdlc
-stage: requirements
+stage: design
 
 artifacts:
   requirements: docs/specs/compass/requirements.md
-  adrs: docs/adr/     # dir (project-wide, globally numbered); pending — build-order step 2
+  adrs: docs/adr/     # adr-001..004 written; more as needed
   tasks: null         # docs/specs/compass/tasks.md; pending — build-order step 3
 
 tasks:
@@ -19,9 +19,12 @@ tasks:
     - CLAUDE.md standing rules + dogfood loop
     - journal.yaml (this file)
     - adopted docs/ artifact layout (docs/specs/<feature>/ + docs/adr/)
-    - drafted requirements.md (EARS) — awaiting human review
+    - drafted requirements.md (EARS) — approved as-is at human review gate
+    - wrote ADRs adr-001..004 (vaults-as-config, two-path+bridge, docs-layout, extraction-subagent)
 
 decisions_log:
+  - "Requirements.md approved as-is at review gate; advanced stage requirements -> design."
+  - "Wrote 4 ADRs: 001 vaults-as-config, 002 two-path+bridge, 003 artifact-layout-under-docs (was decisions_log/CLAUDE.md only; now durable ADR), 004 extraction-batched-subagent. Plan named only 001/002; 003/004 added as load-bearing decisions tasks depend on."
   - "Repo root IS the plugin (marketplace layout: .claude-plugin/plugin.json + commands/agents/templates at root)."
   - "Commit at gates, asking first (per two-repos rule)."
   - "Session 1 scope = bootstrap + requirements draft, stop at human review gate."
@@ -54,4 +57,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: human review of requirements.md
+next_action: human review of ADRs (adr-001..004); then build-order step 3 — tasks.md breakdown (gate)
