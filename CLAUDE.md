@@ -4,7 +4,12 @@ Standing rules for working in this repo. Read this and the current source-of-tru
 
 ## Source of truth
 
-- **[COMPASS-PLAN.md](COMPASS-PLAN.md)** is the source of truth for the design **until** `requirements.md` + ADRs + task breakdown fully supersede it. At that point COMPASS-PLAN.md is **deleted** (tracked as an open question in the journal). Until then, read it fully before any work.
+The design is now defined by, in order of authority:
+- **[requirements.md](docs/specs/compass/requirements.md)** — EARS requirements (what compass must do).
+- **[ADRs](docs/adr/)** — the load-bearing decisions and their rationale.
+- **[tasks.md](docs/specs/compass/tasks.md)** — the build breakdown and its status.
+
+COMPASS-PLAN.md has been deleted now that these fully supersede it. On resume, read the current `docs/specs/compass/journal.yaml` before any work.
 
 ## Dogfooding loop
 

@@ -13,12 +13,10 @@ Retro stage of the SDLC path (CMD-7). First apply `shared/command-runtime.md` (p
 
 3. **Write the retro doc** to `docs/specs/<feature>/retro.md` from `templates/retro.md` (≤½pg, bullets).
 
-4. **Surface `seen` candidates** accumulated during build (BRIDGE-2/3) alongside any concepts this feature evidences.
+4. **Surface `seen` candidates** accumulated during build (BRIDGE-2/3, see `shared/bridge.md`) alongside any concepts this feature evidences — as a prompt to consider `/learn <concept>` later.
 
-5. **Batch extraction** (EXTRACT-1) — the single propose-and-approve point. Invoke the **extractor subagent** (`agents/` — built in Phase E) to propose vault notes: stub on first occurrence, full note on recurrence across 2+ projects. Approve as one batch; the extractor writes only to the vault, never product code.
+5. **Batch extraction** (EXTRACT-1) — the single propose-and-approve point. Invoke the **extractor subagent** (`agents/extractor.md`) to propose vault notes: stub on first occurrence, full note on recurrence across 2+ projects. Approve as one batch; the extractor writes only to the vault, never product code.
    - If **no vault** is registered, skip extraction with a one-line nudge (VAULT-3).
    - The extractor writes `.tracker.yaml` once, read-modify-write, at this point (STATE-5).
 
-6. Update `journal.yaml` (stage, decisions, resolved questions). Ask before committing either repo.
-
-> Note: step 5 requires the extractor subagent (task E1). Until E1 lands, run steps 1–4 and list extraction candidates manually, deferring the automated batch.
+6. Update `journal.yaml` (stage, decisions, resolved questions). Ask before committing either repo (`shared/conventions.md`).

@@ -42,8 +42,8 @@
   deps: A6 · satisfies: CMD-6, CMD-10
 - C4 · done · Open-questions gating: any stage appends; `blocking: true` blocks the gate; resolved kept as micro-decision. → Gates section in `shared/command-runtime.md`
   deps: A2 · satisfies: STATE-7, STATE-8, STATE-9
-- C5 · done* · `/retro`: verify vs spec + learning gate, write retro doc, produce batched extraction proposals. → `commands/retro.md`
-  deps: A6, E1 · satisfies: CMD-7, PATH-11 · *note: steps 1–4 complete; extraction batch (step 5) wired to the extractor subagent, which lands in E1.
+- C5 · done · `/retro`: verify vs spec + learning gate, write retro doc, produce batched extraction proposals. → `commands/retro.md` (extraction wired to `agents/extractor.md`, E1 now landed)
+  deps: A6, E1 · satisfies: CMD-7, PATH-11
 
 ## Phase D — learning path commands (build-order step 5c)
 
@@ -58,13 +58,13 @@
 
 ## Phase E — bridge + extractor (build-order steps 5d, 6)
 
-- E1 · todo · Extractor subagent: dedicated prompt + vault conventions, batched propose-and-approve, stub vs full note, fuzzy-match tracker keys, validate naming at propose, cannot touch product code.
+- E1 · done · Extractor subagent: dedicated prompt + vault conventions, batched propose-and-approve, stub vs full note, fuzzy-match tracker keys, validate naming at propose, cannot touch product code. → `agents/extractor.md`
   deps: A1, A3 · satisfies: EXTRACT-1..EXTRACT-6, VAULT-7, VAULT-8, CONV-3, CONV-5
-- E2 · todo · Bridge learning→SDLC: graduate concept into feature with pre-filled learning_goals.
+- E2 · done · Bridge learning→SDLC: graduate concept into feature with pre-filled learning_goals. → `shared/bridge.md` + wired into `commands/learn.md` consolidate
   deps: C2, D1 · satisfies: BRIDGE-1
-- E3 · todo · Bridge SDLC→learning: mid-build gap logged as `status: seen` candidate, surfaced at retro, non-interrupting.
+- E3 · done · Bridge SDLC→learning: mid-build gap logged as `status: seen` candidate, surfaced at retro, non-interrupting. → `shared/bridge.md` + wired into `commands/build.md`, `commands/retro.md`
   deps: C3, C5 · satisfies: BRIDGE-2, BRIDGE-3
-- E4 · todo · Enforce conventions globally: kebab-case/singular/aliases, tracker read-modify-write, two-repos ask-before-commit.
+- E4 · done · Enforce conventions globally: kebab-case/singular/aliases, tracker read-modify-write, two-repos ask-before-commit. → `shared/conventions.md`
   deps: A1 · satisfies: CONV-1, CONV-6, STATE-5
 
 ## Phase F — dogfood (build-order step 7)

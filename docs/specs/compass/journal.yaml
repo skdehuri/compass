@@ -14,7 +14,8 @@ artifacts:
   schemas: schemas/                    # tracker.yaml, config.yaml (A3/A4)
   paths: paths/                        # path-schema.md + sdlc/learning defs (A5/A6)
   commands: commands/                  # all 9: init, vault-init, status, brainstorm, spec, build, retro, learn, park
-  shared: shared/command-runtime.md    # preflight + model-hint tips + gates (B2/B5/C4)
+  agents: agents/extractor.md          # extractor subagent (E1)
+  shared: shared/                      # command-runtime (B2/B5/C4), bridge (E2/E3), conventions (E4)
 
 tasks:
   current: []
@@ -35,8 +36,14 @@ tasks:
     - Phase C done: /brainstorm, /spec, /build, /retro commands; open-questions gating added to shared/command-runtime.md. /retro extraction step deferred to E1 (extractor subagent).
     - Phase C committed (00553e3)
     - Phase D done: /learn (with embedded stage behaviors + no-vault-at-consolidate), /park. No-vault degradation split across learn.md (VAULT-4) + retro.md (VAULT-3).
+    - Phase D committed (9423caf)
+    - Phase E done: agents/extractor.md subagent (E1); shared/bridge.md (E2/E3) wired into learn/build/retro; shared/conventions.md (E4). /retro extraction caveat cleared now that extractor exists (C5 fully done).
 
 decisions_log:
+  - "Phase D committed (9423caf)."
+  - "Extractor built as a Claude Code subagent (agents/extractor.md) with tools Read/Grep/Glob/Write/Edit; product-code boundary enforced via prompt (no path-scoping in tools list)."
+  - "Bridge (E2/E3) and conventions (E4) factored into shared/ docs, wired by reference into commands rather than duplicated."
+  - "Deleted COMPASS-PLAN.md; requirements.md + ADRs + tasks.md now the source of truth. CLAUDE.md repointed."
   - "Phase C committed (00553e3)."
   - "D2 stage behaviors embedded inside /learn (learn.md Stages section) rather than a separate artifact; D4 no-vault degradation spans learn.md consolidate + retro.md skip."
   - "All 9 planned commands now authored (init, vault-init, status, brainstorm, spec, build, retro, learn, park). Remaining: E1 extractor subagent + E2/E3 bridge + E4 convention enforcement."
@@ -79,7 +86,7 @@ open_questions:
   - q: delete COMPASS-PLAN.md once superseded by requirements.md + ADRs + tasks
     raised_at: bootstrap
     blocking: false
-    resolved: "defer — spec artifacts now supersede it, but keep until Phase A confirms nothing else is needed from it; revisit at first implementation gate"
+    resolved: "done — deleted after Phase E; requirements.md + ADRs + tasks.md fully supersede it. CLAUDE.md source-of-truth repointed to those three."
   - q: pick a first real project to dogfood on (task F2). trading-screener was a plan placeholder; no project chosen yet — decide at Phase F.
     raised_at: tasks
     blocking: false
@@ -89,4 +96,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: Phase E — extractor subagent (E1), bridge (E2/E3), convention enforcement (E4)
+next_action: Phase F — dogfood + version bump. All build tasks (A-E) done; F2 dogfood target still TBD. Consider deleting COMPASS-PLAN.md (open question) now that all artifacts supersede it.

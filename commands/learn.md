@@ -24,4 +24,6 @@ Run the learning path for `$ARGUMENTS` (CMD-8). First apply `shared/command-runt
 
 If consolidate is reached and no vault is registered, **offer to create one** (`/compass-vault-init <path>`). If the user declines, skip extraction with a one-line nudge and finish the loop.
 
-To pause mid-loop, use `/park`. Update `learning.yaml` before ending any turn; ask before committing.
+At consolidate, also **offer to graduate** the concept into an SDLC feature — see the learning→SDLC bridge in `shared/bridge.md` (BRIDGE-1).
+
+To pause mid-loop, use `/park`. Update `learning.yaml` before ending any turn; ask before committing (`shared/conventions.md`).
