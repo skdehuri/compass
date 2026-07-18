@@ -17,6 +17,7 @@ decisions_log:
   - "Requirements approved at gate (13 RVW bullets). See adr-005 (review-gate mechanism + static checklists in checklists/) and adr-006 (auto-fix safety boundary: deterministic + meaning-preserving + diff-visible, else flag)."
   - "ADRs approved at design gate. tasks.md drafted, then simplified 9->7 (merged runtime tasks G4-G7 into G4 gate-runtime + G5 amend/loop-back; false granularity). All 13 RVW still traced."
   - "Discussed diagrams: recommended flowchart/activity-diagram with agent|human swimlanes for the review gate. Key fit — mermaid-in-markdown honors the markdown/yaml-only rule (OUT-4), so that's the format if compass adds diagram generation. Rendered the review-gate flow for the human."
+  - "G2 amended (RVW-10 semantics): extended CONV-5 de-contextualization to ALL artifacts (shared/conventions.md 'Artifacts stand alone') and added a stands-alone auto:flag item to 5 checklists (concept already had it as judgment). auto:flag not auto:fix — removal is content loss per adr-006. Requirements checklist was at budget; merged its EARS-form + no-prose items to stay ≤7. Re-ran budget checks: all pass."
 
 learning_goals: []
 

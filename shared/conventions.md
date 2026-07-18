@@ -11,6 +11,15 @@
   `aliases` instead (e.g. file `dependency-injection.md`, `aliases: [DI]`).
 - ADRs: `adr-NNN-slug.md`, numbered **globally** across the project, **never renumbered** (CONV-2).
 
+## Artifacts stand alone (CONV-5, extended to all docs)
+
+De-contextualization applies to **every generated artifact**, not only vault notes: no session
+references ("as discussed", "per this conversation", "the user asked"), no narrative of how the
+doc came to be, no context addressed to an audience of one. Discussion context belongs in
+`journal.yaml` (`decisions_log` / `open_questions`) — never in the artifact. Test: the doc reads
+the same to someone who wasn't in the room. Detection is mechanical, but removal is content loss —
+so review checklists carry this as `auto:flag`, never `auto:fix` (adr-006).
+
 ## Two repos, two histories (CONV-6)
 
 The plugin/project repo and any vault are **separate repos with separate histories**.
