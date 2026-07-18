@@ -1,0 +1,38 @@
+feature: checklist-review-gate
+entry_path: sdlc
+stage: discovery
+
+artifacts:
+  requirements: docs/specs/checklist-review-gate/requirements.md
+  adrs: docs/adr/
+  tasks: docs/specs/checklist-review-gate/tasks.md
+
+tasks:
+  current: []
+  completed: []
+
+decisions_log:
+  - "Discovery via /brainstorm. Chose static per-artifact checklists in a checklists/ dir (approach b) over template-embedded (a) or dynamically-generated (c) — versionable, trustworthy, mirrors templates/."
+  - "Review gate = extension of the existing gate abstraction (new gate type review:<artifact>), not a new command; threads into shared/command-runtime.md where gates live."
+
+learning_goals: []
+
+open_questions:
+  - q: should safe auto-fixes apply silently+reported, or require per-fix confirmation?
+    raised_at: discovery
+    blocking: false
+    resolved: null
+  - q: do judgment items each need explicit human sign-off, or is one 'reviewed' ack for the set enough?
+    raised_at: discovery
+    blocking: false
+    resolved: null
+  - q: who maintains checklists and do they version per template? (avoid duplicating convention rules in two places)
+    raised_at: discovery
+    blocking: false
+    resolved: null
+  - q: is this compass v1.1 (post-1.0.0 bump) or folded into v1 before the bump?
+    raised_at: discovery
+    blocking: true
+    resolved: "v1.1 — bumped plugin.json to 1.0.0 first (v1 dogfood-verified); this is the first v1.1 feature."
+
+next_action: /spec checklist-review-gate (formalize proposed requirements)

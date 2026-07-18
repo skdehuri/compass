@@ -69,9 +69,9 @@
 
 ## Phase F — dogfood (build-order step 7)
 
-- F1 · todo · Bump plugin.json 0.1.0 → 1.0.0 once all 9 commands + extractor are dogfood-verified.
-  deps: all above · satisfies: (versioning rule, CLAUDE.md)
-- F2 · todo · Dogfood on a first real project (TBD — not yet chosen); capture retro → v1.1 backlog.
+- F1 · done · Bump plugin.json 0.1.0 → 1.0.0 once all 9 commands + extractor are dogfood-verified.
+  deps: all above · satisfies: (versioning rule, CLAUDE.md) · all 9 commands + extractor verified in scratch dogfood (SDLC + learning + brainstorm).
+- F2 · doing · Dogfood on a real project — now: compass itself, building feature #2 checklist-review-gate (v1.1). Retro → v1.1 backlog.
   deps: F1 · satisfies: (dogfooding loop)
 
 ## Out of scope (v1) — no tasks
