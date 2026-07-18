@@ -21,15 +21,15 @@
 
 ## Phase B — plumbing commands: init, vault-init, status (build-order step 5a)
 
-- B1 · todo · `/compass-init`: create `docs/specs/` + `docs/adr/`, inject CLAUDE.md standing rules, register project globally.
+- B1 · done · `/compass-init`: create `docs/specs/` + `docs/adr/`, inject CLAUDE.md standing rules, register project globally. → `commands/compass-init.md`
   deps: A2, A4 · satisfies: CMD-1, INIT-1, INIT-2, CONFIG-2
-- B2 · todo · Uninitialized-repo handling: any command offers init, never errors.
+- B2 · done · Uninitialized-repo handling: any command offers init, never errors. → preflight in `shared/command-runtime.md`
   deps: B1 · satisfies: INIT-3
-- B3 · todo · `/compass-vault-init <path>`: scaffold vault (folders, tracker, README-MOC, git init); lazy tracker.
+- B3 · done · `/compass-vault-init <path>`: scaffold vault (folders, tracker, README-MOC, git init); lazy tracker. → `commands/compass-vault-init.md`
   deps: A3, A1 · satisfies: CMD-2, VAULT-1, VAULT-2, VAULT-5, VAULT-6
-- B4 · todo · `/status`: active features+stages, learning horizon, stale concepts, parked items, open questions.
+- B4 · done · `/status`: active features+stages, learning horizon, stale concepts, parked items, open questions. → `commands/status.md`
   deps: A2, A3 · satisfies: CMD-3
-- B5 · todo · Model-hint tips: one-line suggestion on tier mismatch, once/session, never auto-switch.
+- B5 · done · Model-hint tips: one-line suggestion on tier mismatch, once/session, never auto-switch. → `shared/command-runtime.md`
   deps: A4 · satisfies: HINT-2, HINT-3, HINT-4, HINT-5
 
 ## Phase C — SDLC path commands (build-order step 5b)

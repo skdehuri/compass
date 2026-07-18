@@ -13,6 +13,8 @@ artifacts:
   templates: templates/                # 8 templates (A1/A2)
   schemas: schemas/                    # tracker.yaml, config.yaml (A3/A4)
   paths: paths/                        # path-schema.md + sdlc/learning defs (A5/A6)
+  commands: commands/                  # compass-init, compass-vault-init, status (B1/B3/B4)
+  shared: shared/command-runtime.md    # preflight + model-hint tips (B2/B5)
 
 tasks:
   current: []
@@ -27,8 +29,13 @@ tasks:
     - committed requirements + ADRs to plugin repo (a28181a)
     - drafted tasks.md (phases A-F, traceable to req IDs) — approved + committed (b0bc384)
     - Phase A done: 8 templates (templates/), tracker+config schemas (schemas/), path abstraction + sdlc/learning defs (paths/)
+    - Phase A committed (61ce156)
+    - Phase B done: /compass-init, /compass-vault-init, /status commands; shared/command-runtime.md for preflight + model-hint tips
 
 decisions_log:
+  - "Phase A committed (61ce156)."
+  - "Cross-cutting command behavior (uninitialized preflight B2, model-hint tips B5) factored into shared/command-runtime.md; command files reference it rather than repeating. New shared/ dir."
+  - "/status open_question wording: parked items read from tracker flag (set by /park, Phase D) — noted, not blocking."
   - "tasks.md approved + committed (b0bc384); began implementation Phase A."
   - "Directory homes: templates/ = the 8 DELIV-1 templates only; schemas/ = tracker+config (NOT templates, per DELIV-1 wording); paths/ = path abstraction + concrete path defs."
   - "Removed templates/.gitkeep and docs/adr/.gitkeep now that those dirs hold real files."
@@ -72,4 +79,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: Phase B — plumbing commands (/compass-init, /compass-vault-init, /status, model-hint tips)
+next_action: Phase C — SDLC path commands (/brainstorm, /spec, /build, /retro, open-questions gating)
