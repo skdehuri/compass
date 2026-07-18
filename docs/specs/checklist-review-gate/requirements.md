@@ -1,7 +1,7 @@
-<!-- PROPOSED (discovery draft, /brainstorm output). EARS bullets only.
-     Formalize + approve at /spec requirements gate. System = compass. -->
+<!-- EARS bullets only. System = compass. Formalized at /spec requirements stage;
+     awaiting approval gate before design (ADRs). -->
 
-# checklist-review-gate — requirements (EARS) — PROPOSED
+# checklist-review-gate — requirements (EARS)
 
 ## Review gate
 

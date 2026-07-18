@@ -1,6 +1,6 @@
 feature: checklist-review-gate
 entry_path: sdlc
-stage: discovery
+stage: tasks
 
 artifacts:
   requirements: docs/specs/checklist-review-gate/requirements.md
@@ -14,6 +14,8 @@ tasks:
 decisions_log:
   - "Discovery via /brainstorm. Chose static per-artifact checklists in a checklists/ dir (approach b) over template-embedded (a) or dynamically-generated (c) — versionable, trustworthy, mirrors templates/."
   - "Review gate = extension of the existing gate abstraction (new gate type review:<artifact>), not a new command; threads into shared/command-runtime.md where gates live."
+  - "Requirements approved at gate (13 RVW bullets). See adr-005 (review-gate mechanism + static checklists in checklists/) and adr-006 (auto-fix safety boundary: deterministic + meaning-preserving + diff-visible, else flag)."
+  - "ADRs approved at design gate. tasks.md drafted: G1-G2 format+checklists, G3-G7 gate mechanism, G8 wiring, G9 dogfood. All 13 RVW traced."
 
 learning_goals: []
 
@@ -21,7 +23,7 @@ open_questions:
   - q: should safe auto-fixes apply silently+reported, or require per-fix confirmation?
     raised_at: discovery
     blocking: false
-    resolved: null
+    resolved: "see adr-006 — only deterministic+meaning-preserving+diff-visible fixes auto-apply (reported, not confirmed); everything else flags. The diff is the audit trail."
   - q: do judgment items each need explicit human sign-off, or is one 'reviewed' ack for the set enough?
     raised_at: discovery
     blocking: false
@@ -35,4 +37,4 @@ open_questions:
     blocking: true
     resolved: "v1.1 — bumped plugin.json to 1.0.0 first (v1 dogfood-verified); this is the first v1.1 feature."
 
-next_action: /spec checklist-review-gate (formalize proposed requirements)
+next_action: APPROVAL GATE — human review of tasks.md; then /build G1
