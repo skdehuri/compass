@@ -44,6 +44,9 @@ decisions_log:
   - "Extractor built as a Claude Code subagent (agents/extractor.md) with tools Read/Grep/Glob/Write/Edit; product-code boundary enforced via prompt (no path-scoping in tools list)."
   - "Bridge (E2/E3) and conventions (E4) factored into shared/ docs, wired by reference into commands rather than duplicated."
   - "Deleted COMPASS-PLAN.md; requirements.md + ADRs + tasks.md now the source of truth. CLAUDE.md repointed."
+  - "Dogfood dry-run (scratch, isolated from real repo/global config): ran full SDLC path on throwaway 'wc-lite' feature (init->vault-init->spec->build->retro->status) + learning path on 'recursion' (frame->ground/Feynman->park->resume->apply->stretch spiral-back->consolidate/extract). All gates and the extractor behaved to spec."
+  - "Finding F-1 (fixed): /spec did not handle a missing journal (spec without prior /brainstorm); spec.md now creates the journal at stage: requirements. Minor findings F-2 (retain template budget comments? unspecified) and F-3 (/build plural tasks collapses per-task evidence) logged, not yet actioned."
+  - "Coverage gap: /brainstorm still not dogfooded (entered via /spec). F1 version bump (0.1.0->1.0.0) held until brainstorm verified + a real-project run (F2)."
   - "Phase C committed (00553e3)."
   - "D2 stage behaviors embedded inside /learn (learn.md Stages section) rather than a separate artifact; D4 no-vault degradation spans learn.md consolidate + retro.md skip."
   - "All 9 planned commands now authored (init, vault-init, status, brainstorm, spec, build, retro, learn, park). Remaining: E1 extractor subagent + E2/E3 bridge + E4 convention enforcement."
@@ -87,6 +90,14 @@ open_questions:
     raised_at: bootstrap
     blocking: false
     resolved: "done — deleted after Phase E; requirements.md + ADRs + tasks.md fully supersede it. CLAUDE.md source-of-truth repointed to those three."
+  - q: should generated artifacts retain the template budget HTML comment, or strip it? (finding F-2; compass's own artifacts kept it, wc-lite dropped it)
+    raised_at: dogfood
+    blocking: false
+    resolved: null
+  - q: should /build encourage one-task-at-a-time so per-task evidence stays granular? (finding F-3; plural "next task(s)" let the dogfood build all 4 at once)
+    raised_at: dogfood
+    blocking: false
+    resolved: null
   - q: pick a first real project to dogfood on (task F2). trading-screener was a plan placeholder; no project chosen yet — decide at Phase F.
     raised_at: tasks
     blocking: false
@@ -96,4 +107,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: Phase F — dogfood + version bump. All build tasks (A-E) done; F2 dogfood target still TBD. Consider deleting COMPASS-PLAN.md (open question) now that all artifacts supersede it.
+next_action: Phase F — both paths dogfood-verified in scratch (SDLC + learning); F-1 fixed. Remaining before F1 bump: dogfood /brainstorm, then run F2 on a real project. Decide F-2/F-3 minor findings.
