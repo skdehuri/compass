@@ -47,13 +47,13 @@
 
 ## Phase D — learning path commands (build-order step 5c)
 
-- D1 · todo · `/learn <concept>`: start/resume learning loop from learning.yaml; project-independent.
+- D1 · done · `/learn <concept>`: start/resume learning loop from learning.yaml; project-independent. → `commands/learn.md`
   deps: A6 · satisfies: CMD-8, CMD-10, PATH-12, PATH-6
-- D2 · todo · Learning stages behavior: ground Feynman gate, apply throwaway/no-ceremony, stretch harder-variant + spiral-back, consolidate recall + extract.
+- D2 · done · Learning stages behavior: ground Feynman gate, apply throwaway/no-ceremony, stretch harder-variant + spiral-back, consolidate recall + extract. → Stages section in `commands/learn.md`
   deps: D1 · satisfies: PATH-7, PATH-8, PATH-9, PATH-10
-- D3 · todo · `/park`: pause learning loop with a tracker entry.
+- D3 · done · `/park`: pause learning loop with a tracker entry. → `commands/park.md`
   deps: D1, A3 · satisfies: CMD-9
-- D4 · todo · No-vault degradation: SDLC skips extract with nudge; learning offers vault creation at consolidate.
+- D4 · done · No-vault degradation: SDLC skips extract with nudge; learning offers vault creation at consolidate. → `commands/retro.md` (VAULT-3) + `commands/learn.md` consolidate (VAULT-4)
   deps: B3 · satisfies: VAULT-3, VAULT-4
 
 ## Phase E — bridge + extractor (build-order steps 5d, 6)
