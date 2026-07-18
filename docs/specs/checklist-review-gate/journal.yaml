@@ -8,8 +8,8 @@ artifacts:
   tasks: docs/specs/checklist-review-gate/tasks.md
 
 tasks:
-  current: [G4]
-  completed: [G1, G2, G3]
+  current: [G7]
+  completed: [G1, G2, G3, G4, G5, G6]
 
 decisions_log:
   - "Discovery via /brainstorm. Chose static per-artifact checklists in a checklists/ dir (approach b) over template-embedded (a) or dynamically-generated (c) — versionable, trustworthy, mirrors templates/."
@@ -18,6 +18,8 @@ decisions_log:
   - "ADRs approved at design gate. tasks.md drafted, then simplified 9->7 (merged runtime tasks G4-G7 into G4 gate-runtime + G5 amend/loop-back; false granularity). All 13 RVW still traced."
   - "Discussed diagrams: recommended flowchart/activity-diagram with agent|human swimlanes for the review gate. Key fit — mermaid-in-markdown honors the markdown/yaml-only rule (OUT-4), so that's the format if compass adds diagram generation. Rendered the review-gate flow for the human."
   - "G2 amended (RVW-10 semantics): extended CONV-5 de-contextualization to ALL artifacts (shared/conventions.md 'Artifacts stand alone') and added a stands-alone auto:flag item to 5 checklists (concept already had it as judgment). auto:flag not auto:fix — removal is content loss per adr-006. Requirements checklist was at budget; merged its EARS-form + no-prose items to stay ≤7. Re-ran budget checks: all pass."
+  - "G4/G5: shared/review-gate.md holds the full runtime procedure; command-runtime.md condensed to a reference (procedure lives once). Resolved OQs: whole-set ack when uncontested; checklists maintained with their templates."
+  - "G6: wired review gates into /spec (3 stages), /retro, and the extractor. Extractor folds concept/case-study review into its existing single-batch approval so EXTRACT-1's one-approval-point holds."
 
 learning_goals: []
 
@@ -29,14 +31,14 @@ open_questions:
   - q: do judgment items each need explicit human sign-off, or is one 'reviewed' ack for the set enough?
     raised_at: discovery
     blocking: false
-    resolved: null
+    resolved: "whole-set ack allowed when nothing is contested; any contested item is decided individually and counts as an amendment (shared/review-gate.md §2)."
   - q: who maintains checklists and do they version per template? (avoid duplicating convention rules in two places)
     raised_at: discovery
     blocking: false
-    resolved: null
+    resolved: "checklists ship with the plugin and are updated in the same change as the template/convention they mirror (checklists/README.md §Maintenance); rules live once, checklists reference via ref:."
   - q: is this compass v1.1 (post-1.0.0 bump) or folded into v1 before the bump?
     raised_at: discovery
     blocking: true
     resolved: "v1.1 — bumped plugin.json to 1.0.0 first (v1 dogfood-verified); this is the first v1.1 feature."
 
-next_action: /build G4 — gate runtime (evaluate auto items, fix safe/flag unsafe, surface judgment items)
+next_action: /build G7 — dogfood the review gate (auto-fix + judgment + loop-back paths), then retro

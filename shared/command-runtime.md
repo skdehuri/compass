@@ -44,16 +44,8 @@ Where a stage **produces a reviewable artifact**, run a `review:<artifact>` gate
 stage's approval gate (RVW-1). Reviewable artifacts and their checklists (`checklists/<artifact>.md`):
 requirements, adr, tasks, retro, concept, case-study (RVW-13).
 
-Running a `review:<artifact>` gate:
-
-1. **Auto items** — evaluate each, report pass/fail (RVW-5). On failure: if the item is `auto:fix`,
-   amend the artifact and report the change; if `auto:flag`, flag it for the human (RVW-6/7). The
-   fix boundary is adr-006: fix only when deterministic, meaning-preserving, and diff-visible —
-   otherwise flag (content loss and any choice always flag).
-2. **Judgment items** — present each to the human with a recommendation where compass has one;
-   never auto-decide (RVW-8/9).
-3. **Amend & loop-back** — any amendment (auto-fix or human decision) is logged to `decisions_log`
-   and re-runs the affected auto checks (RVW-10). If a decision reopens an earlier artifact, record
-   an `open_questions` entry and route back to that stage (RVW-11).
-4. **Pass condition** — the gate does not pass while any auto item is failing or any judgment item
-   is undecided (RVW-12). Only then does the stage's approval gate run.
+To run one, follow the procedure in `shared/review-gate.md`: evaluate auto items (fix safe /
+flag unsafe per adr-006), present judgment items with recommendations (human decides), log
+amendments + re-run affected checks, loop back if an earlier artifact is reopened. The gate
+passes only when no auto item fails and no judgment item is undecided (RVW-12); only then does
+the stage's approval gate run.

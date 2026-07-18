@@ -11,7 +11,7 @@ Retro stage of the SDLC path (CMD-7). First apply `shared/command-runtime.md` (p
 
 2. **Run the learning gate** (PATH-11). If the feature's `journal.yaml` carries `learning_goals`, require a quiz or explain-back on those concepts before the stage passes. Treat it as a gate (`shared/command-runtime.md`) — it blocks retro until satisfied.
 
-3. **Write the retro doc** to `docs/specs/<feature>/retro.md` from `templates/retro.md` (≤½pg, bullets).
+3. **Write the retro doc** to `docs/specs/<feature>/retro.md` from `templates/retro.md` (≤½pg, bullets). Run its review gate (`shared/review-gate.md`, `checklists/retro.md`) before the approval below.
 
 4. **Surface `seen` candidates** accumulated during build (BRIDGE-2/3, see `shared/bridge.md`) alongside any concepts this feature evidences — as a prompt to consider `/learn <concept>` later.
 

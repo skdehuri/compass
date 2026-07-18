@@ -43,6 +43,10 @@ propose-and-approve step at the tail of `/retro` (SDLC) or `/learn` consolidate 
 
 ## Approve & write
 
+Before presenting, run each proposed note through its review gate (`shared/review-gate.md` with
+`checklists/concept.md` / `checklists/case-study.md`): apply safe auto-fixes, and carry any flags
+and judgment items into the batch so the human decides them at the same single approval point.
+
 Present all proposals as **one batch** for a single approval (~30s). On approval:
 
 - Write the approved notes into the vault's shallow layout (`concepts/<domain>/`, `case-studies/`).
