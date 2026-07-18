@@ -14,7 +14,7 @@
   deps: G4 · satisfies: RVW-10, RVW-11, RVW-12
 - G6 · done · Wire gates into `/spec`, `/retro`, extractor (extractor folds review into its single-batch approval, preserving EXTRACT-1).
   deps: G2, G5 · satisfies: RVW-1, RVW-13
-- G7 · todo · Dogfood (auto-fix + judgment + loop-back) → retro.
+- G7 · done · Dogfood (auto-fix + judgment + loop-back) → retro. Real gates on this feature's artifacts (1 amendment); scratch gate exercised auto:fix, collision flag, loop-back + block.
   deps: G6 · satisfies: (dogfooding loop)
 
 ## Out of scope (v1.1)

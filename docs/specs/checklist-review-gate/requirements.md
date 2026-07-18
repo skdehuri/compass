@@ -1,5 +1,4 @@
-<!-- EARS bullets only. System = compass. Formalized at /spec requirements stage;
-     awaiting approval gate before design (ADRs). -->
+<!-- EARS bullets only. System = compass. -->
 
 # checklist-review-gate — requirements (EARS)
 

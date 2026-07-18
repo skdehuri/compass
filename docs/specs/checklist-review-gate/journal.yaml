@@ -1,6 +1,6 @@
 feature: checklist-review-gate
 entry_path: sdlc
-stage: build
+stage: retro
 
 artifacts:
   requirements: docs/specs/checklist-review-gate/requirements.md
@@ -8,8 +8,8 @@ artifacts:
   tasks: docs/specs/checklist-review-gate/tasks.md
 
 tasks:
-  current: [G7]
-  completed: [G1, G2, G3, G4, G5, G6]
+  current: []
+  completed: [G1, G2, G3, G4, G5, G6, G7]
 
 decisions_log:
   - "Discovery via /brainstorm. Chose static per-artifact checklists in a checklists/ dir (approach b) over template-embedded (a) or dynamically-generated (c) — versionable, trustworthy, mirrors templates/."
@@ -20,6 +20,7 @@ decisions_log:
   - "G2 amended (RVW-10 semantics): extended CONV-5 de-contextualization to ALL artifacts (shared/conventions.md 'Artifacts stand alone') and added a stands-alone auto:flag item to 5 checklists (concept already had it as judgment). auto:flag not auto:fix — removal is content loss per adr-006. Requirements checklist was at budget; merged its EARS-form + no-prose items to stay ≤7. Re-ran budget checks: all pass."
   - "G4/G5: shared/review-gate.md holds the full runtime procedure; command-runtime.md condensed to a reference (procedure lives once). Resolved OQs: whole-set ack when uncontested; checklists maintained with their templates."
   - "G6: wired review gates into /spec (3 stages), /retro, and the extractor. Extractor folds concept/case-study review into its existing single-batch approval so EXTRACT-1's one-approval-point holds."
+  - "G7 dogfood: real gates run on this feature's own requirements/adrs/tasks — 1 genuine auto:flag hit (stale process narrative in requirements comment; human approved removal; re-run clean). Scratch flawed ADR exercised auto:fix (section skeletons), collision flag (CONV-2), stands-alone flag, and loop-back (undefined requirement -> reopen requirements, gate blocked). retro.md written and passed review:retro. Extraction skipped — no vault registered (VAULT-3 nudge given)."
 
 learning_goals: []
 
@@ -41,4 +42,4 @@ open_questions:
     blocking: true
     resolved: "v1.1 — bumped plugin.json to 1.0.0 first (v1 dogfood-verified); this is the first v1.1 feature."
 
-next_action: /build G7 — dogfood the review gate (auto-fix + judgment + loop-back paths), then retro
+next_action: feature complete (G1-G7 done, retro written). Awaiting commit approval; extraction deferred until a vault is registered.
