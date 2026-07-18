@@ -51,6 +51,7 @@ decisions_log:
   - "Finding F-4 (fixed): /spec now advances a discovery-stage journal (brainstorm handoff) to requirements; F-1 had only covered the missing-journal case."
   - "F1 done: bumped plugin.json 0.1.0 -> 1.0.0. v1 shipped (all 9 commands + extractor dogfood-verified). Single bump per versioning rule."
   - "Started feature #2 checklist-review-gate as v1.1 (blocking OQ resolved: v1.1, bump first). /brainstorm done; proceeding to /spec. This is the F2 real-project dogfood (compass on compass)."
+  - "Versioning policy post-1.0: hold 1.0.0 until compass is installed and in use as an actual plugin; then bump per released change (semver). No speculative bumps while repo-only. Feature #2 shipped without a bump accordingly; CLAUDE.md Versioning + De-contextualization sections refreshed."
   - "Phase C committed (00553e3)."
   - "D2 stage behaviors embedded inside /learn (learn.md Stages section) rather than a separate artifact; D4 no-vault degradation spans learn.md consolidate + retro.md skip."
   - "All 9 planned commands now authored (init, vault-init, status, brainstorm, spec, build, retro, learn, park). Remaining: E1 extractor subagent + E2/E3 bridge + E4 convention enforcement."
