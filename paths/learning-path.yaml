@@ -26,5 +26,5 @@ stages:
 
   - name: consolidate
     produces: [extraction-proposals]
-    gate: recall-check      # recall check, then run extraction (PATH-10)
-    notes: recall check; batched extraction; offer vault creation if none (VAULT-4)
+    gate: recall-check + review:concept/case-study   # recall, then extraction w/ per-note review (PATH-10)
+    notes: recall check; batched extraction (each note review-gated); offer vault creation if none (VAULT-4)

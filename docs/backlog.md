@@ -5,10 +5,14 @@
 
 ## Candidate features
 
-- **Feature #3 — diagram generation at the design stage.** Emit a Mermaid flowchart/activity
-  diagram (agent|human swimlanes) alongside ADRs, as text-in-markdown so it honors the
-  markdown/yaml-only rule (OUT-4). Would make review gates easier to read. Format: a
-  `diagram.md` per feature, or a mermaid block in the spec.
+- **Feature #3 — conditional diagram at the design stage.** Emit a Mermaid diagram
+  (`docs/specs/<feature>/diagram.md`, text-in-markdown per OUT-4) alongside ADRs — but **only
+  when a trigger fires**, not per-feature (mirrors VAULT-7's "at ~3+ members, not before"):
+  2+ actors/lanes, or branching + loop-backs, or a state machine of ≥4 states. Otherwise ADRs
+  alone are the design (no mandatory-HLD creep). Budget: one diagram, ≤~15 nodes. Gets its own
+  review checklist (`checklists/diagram.md`) when built. Evidence for the trigger rule: wc-lite
+  would gain nothing from a diagram; checklist-review-gate's flow (2 actors, 2 loop-backs)
+  genuinely needed one.
 
 ## Deferred findings (from v1 dogfood)
 

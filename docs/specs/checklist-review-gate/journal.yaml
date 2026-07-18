@@ -8,8 +8,8 @@ artifacts:
   tasks: docs/specs/checklist-review-gate/tasks.md
 
 tasks:
-  current: [G3]
-  completed: [G1, G2]
+  current: [G4]
+  completed: [G1, G2, G3]
 
 decisions_log:
   - "Discovery via /brainstorm. Chose static per-artifact checklists in a checklists/ dir (approach b) over template-embedded (a) or dynamically-generated (c) — versionable, trustworthy, mirrors templates/."
@@ -38,4 +38,4 @@ open_questions:
     blocking: true
     resolved: "v1.1 — bumped plugin.json to 1.0.0 first (v1 dogfood-verified); this is the first v1.1 feature."
 
-next_action: /build G3 — add review:<artifact> gate type to shared/command-runtime.md + paths gate slots
+next_action: /build G4 — gate runtime (evaluate auto items, fix safe/flag unsafe, surface judgment items)

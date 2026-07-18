@@ -1,5 +1,7 @@
 # SDLC path definition (A6). Conforms to paths/path-schema.md.
 # Design stage produces ADRs only — no separate HLD/LLD (PATH-4).
+# Stages that produce a reviewable artifact run a review:<artifact> gate BEFORE approval
+# (shared/command-runtime.md, RVW-1). Shown as "review:<a> + approval" below.
 
 name: sdlc
 state_file: journal.yaml
@@ -11,17 +13,17 @@ stages:
 
   - name: requirements
     produces: [requirements.md]
-    gate: approval
+    gate: review:requirements + approval
     notes: EARS bullets only
 
   - name: design
     produces: [adr]         # ADRs only (PATH-4)
-    gate: approval
+    gate: review:adr + approval
     notes: one ADR per load-bearing decision; Nygard form, ≤1pg
 
   - name: tasks
     produces: [tasks.md]
-    gate: approval
+    gate: review:tasks + approval
     notes: decompose into traceable, dependency-ordered tasks
 
   - name: build
@@ -41,5 +43,5 @@ stages:
 
   - name: retro
     produces: [retro.md, extraction-proposals]
-    gate: approval          # extraction is a batched propose-and-approve (EXTRACT-1)
+    gate: review:retro + approval   # + review:concept/case-study on each extraction proposal
     notes: verify vs spec, run learning gate, batch extraction, surface seen candidates

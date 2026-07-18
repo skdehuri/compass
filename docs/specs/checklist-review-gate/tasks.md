@@ -6,7 +6,7 @@
   deps: — · satisfies: RVW-2, RVW-3, RVW-4
 - G2 · done · Author the 6 checklists (≤7 items each).
   deps: G1 · satisfies: RVW-13, RVW-3
-- G3 · todo · Add the `review:<artifact>` gate type → `shared/command-runtime.md` + `paths/`.
+- G3 · done · Add the `review:<artifact>` gate type → `shared/command-runtime.md` + `paths/` (both path defs + schema annotated).
   deps: — · satisfies: RVW-1
 - G4 · todo · Gate runtime: evaluate auto items, fix safe / flag unsafe, surface judgment items.
   deps: G1, G3 · satisfies: RVW-5, RVW-6, RVW-7, RVW-8, RVW-9

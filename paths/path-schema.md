@@ -17,8 +17,9 @@ A **stage** is:
 ```
 name:     <stage-slug>
 produces: [ <artifact>, ... ]       # what this stage writes (may be empty)
-gate:     none | approval | <condition>   # what must pass before advancing
+gate:     none | approval | review:<artifact> | <condition>   # what must pass before advancing
                                     # approval  -> human OK required
+                                    # review:<artifact> -> checklist gate before approval (RVW-1)
                                     # <condition> -> e.g. "learning-gate", "blocking-oq-clear"
 notes:    <1 line intent>
 ```
