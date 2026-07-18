@@ -24,3 +24,16 @@ tip** suggesting the stronger tier — **at most once per session**, and **never
 model (HINT-2). The tip is advisory; proceed regardless of whether the user switches.
 
 Tier definitions live in `schemas/config.yaml` under `model_hints`.
+
+## Gates & open questions (STATE-6..9)
+
+Every `open_questions` entry is `{q, raised_at, blocking, resolved}` (STATE-6). Any stage may
+append one (STATE-7) — when something is ambiguous, record it here rather than deciding silently.
+
+At any **approval gate** (see `paths/*-path.yaml`), before advancing:
+
+- **Block on unresolved blockers.** If any open question for this feature has `blocking: true`
+  and `resolved: null`, the gate does not pass — surface it and stop until it's resolved (STATE-8).
+- Non-blocking open questions (`blocking: false`) do **not** hold the gate; carry them forward.
+- **Keep resolutions.** When an open question is resolved, set `resolved` to the resolution text
+  and retain the entry as a micro-decision record — never delete it (STATE-9).

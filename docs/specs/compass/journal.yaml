@@ -13,8 +13,8 @@ artifacts:
   templates: templates/                # 8 templates (A1/A2)
   schemas: schemas/                    # tracker.yaml, config.yaml (A3/A4)
   paths: paths/                        # path-schema.md + sdlc/learning defs (A5/A6)
-  commands: commands/                  # compass-init, compass-vault-init, status (B1/B3/B4)
-  shared: shared/command-runtime.md    # preflight + model-hint tips (B2/B5)
+  commands: commands/                  # init, vault-init, status, brainstorm, spec, build, retro
+  shared: shared/command-runtime.md    # preflight + model-hint tips + gates (B2/B5/C4)
 
 tasks:
   current: []
@@ -31,8 +31,13 @@ tasks:
     - Phase A done: 8 templates (templates/), tracker+config schemas (schemas/), path abstraction + sdlc/learning defs (paths/)
     - Phase A committed (61ce156)
     - Phase B done: /compass-init, /compass-vault-init, /status commands; shared/command-runtime.md for preflight + model-hint tips
+    - Phase B committed (661ab23)
+    - Phase C done: /brainstorm, /spec, /build, /retro commands; open-questions gating added to shared/command-runtime.md. /retro extraction step deferred to E1 (extractor subagent).
 
 decisions_log:
+  - "Phase B committed (661ab23)."
+  - "C4 open-questions gating factored into shared/command-runtime.md Gates section (cross-cutting, not a command)."
+  - "C5 /retro authored but its extraction batch depends on the extractor subagent (E1, Phase E); command handles E1-absence by listing candidates manually + nudging. Marked done* in tasks.md."
   - "Phase A committed (61ce156)."
   - "Cross-cutting command behavior (uninitialized preflight B2, model-hint tips B5) factored into shared/command-runtime.md; command files reference it rather than repeating. New shared/ dir."
   - "/status open_question wording: parked items read from tracker flag (set by /park, Phase D) — noted, not blocking."
@@ -79,4 +84,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: Phase C — SDLC path commands (/brainstorm, /spec, /build, /retro, open-questions gating)
+next_action: Phase D — learning path commands (/learn, /park, stage behaviors, no-vault degradation)

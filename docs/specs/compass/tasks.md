@@ -34,16 +34,16 @@
 
 ## Phase C — SDLC path commands (build-order step 5b)
 
-- C1 · todo · `/brainstorm <idea>`: discovery, ends proposing requirements.
+- C1 · done · `/brainstorm <idea>`: discovery, ends proposing requirements. → `commands/brainstorm.md`
   deps: A6 · satisfies: CMD-4
-- C2 · todo · `/spec <feature>`: requirements → ADRs → tasks, approval gate between each, stage read from journal.yaml.
+- C2 · done · `/spec <feature>`: requirements → ADRs → tasks, approval gate between each, stage read from journal.yaml. → `commands/spec.md`
   deps: A6, C1 · satisfies: CMD-5, STATE-2, CONV-2
-- C3 · todo · `/build`: execute next task(s), show evidence, update state; resumes inherently from journal.yaml.
+- C3 · done · `/build`: execute next task(s), show evidence, update state; resumes inherently from journal.yaml. → `commands/build.md`
   deps: A6 · satisfies: CMD-6, CMD-10
-- C4 · todo · Open-questions gating: any stage appends; `blocking: true` blocks the gate; resolved kept as micro-decision.
+- C4 · done · Open-questions gating: any stage appends; `blocking: true` blocks the gate; resolved kept as micro-decision. → Gates section in `shared/command-runtime.md`
   deps: A2 · satisfies: STATE-7, STATE-8, STATE-9
-- C5 · todo · `/retro`: verify vs spec + learning gate, write retro doc, produce batched extraction proposals.
-  deps: A6, D-phase(E1) · satisfies: CMD-7, PATH-11
+- C5 · done* · `/retro`: verify vs spec + learning gate, write retro doc, produce batched extraction proposals. → `commands/retro.md`
+  deps: A6, E1 · satisfies: CMD-7, PATH-11 · *note: steps 1–4 complete; extraction batch (step 5) wired to the extractor subagent, which lands in E1.
 
 ## Phase D — learning path commands (build-order step 5c)
 
