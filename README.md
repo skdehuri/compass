@@ -82,6 +82,15 @@ Then, in any project:
 /compass-init
 ```
 
+### Updating
+
+Compass has no update command of its own — Claude Code manages plugins, and a self-updating
+command would live inside the stale copy it was trying to replace. Use `/plugin` to refresh it.
+
+Editing the repo doesn't change what's loaded: Claude Code runs an installed snapshot, so new
+commands and agents won't appear until you refresh. If a command you expect is missing, that's
+almost always why.
+
 ## How it flows
 
 ```mermaid
