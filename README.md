@@ -61,9 +61,12 @@ hands by default rather than by setting.
   scaffold a directory, git, minimal stack boilerplate, and itself in one guided flow.
 - **Extracts what you learn** into a personal vault (concepts + case studies), batched into a
   single propose-and-approve step at retro or consolidate — never mid-flow.
+- **Fits into an existing project**: reads your `CLAUDE.md`, linter configs, and wherever your
+  decisions already live, and follows them. Compass conventions apply only to files compass
+  generates — it never rewrites your rules, and never writes to your `CLAUDE.md`.
 - **Remembers where you left off**: every feature keeps a `journal.yaml` with its stage,
-  decisions, and open questions — read on resume, updated before ending a turn. No `/resume`
-  needed; `/build` and `/learn` pick up inherently.
+  decisions, and open questions, updated before ending a turn. No `/resume` needed — run any
+  compass command and it picks up from there.
 
 ## Install
 
@@ -112,7 +115,7 @@ issues get auto-fixed, everything else is flagged for you to decide.
 
 | Command | Does |
 |---|---|
-| `/compass-init` | Set up compass in the current project (docs scaffold, standing rules, global registration) |
+| `/compass-init` | Set up compass in the current project (reads existing rules, docs scaffold, global registration) |
 | `/compass-new <name>` | Bootstrap a brand-new project — guided setup, then scaffold directory, git, boilerplate, and compass |
 | `/compass-vault-init <path>` | Scaffold a learning vault (folders, tracker, MOC, git init) |
 | `/status` | Active features + stages, learning horizon, stale concepts, parked items, open questions |
