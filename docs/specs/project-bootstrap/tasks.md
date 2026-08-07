@@ -5,9 +5,9 @@
 
 ## Command & handoff
 
-- N1 · todo · Author `commands/compass-new.md` (`/compass-new <name>`): guided Q&A (dir, language, package manager/framework, git), default-not-block on no preference.
+- N1 · done · Author `commands/compass-new.md` (`/compass-new <name>`): guided Q&A (dir, language, package manager/framework, git), default-not-block on no preference. → `commands/compass-new.md`
   deps: — · satisfies: BOOT-3, BOOT-4
-- N2 · todo · Wire the handoff: `/brainstorm`'s ending detects no existing project and offers `/compass-new`; declining leaves today's behavior (proposed requirements, no files) untouched.
+- N2 · done · Wire the handoff: `/brainstorm`'s ending detects no existing project and offers `/compass-new`; declining leaves today's behavior (proposed requirements, no files) untouched. → `commands/brainstorm.md` Handoff paragraph
   deps: N1 · satisfies: BOOT-1, BOOT-2
 
 ## Recipes & scaffolding
