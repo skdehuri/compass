@@ -1,0 +1,13 @@
+{
+  "name": "compass-marketplace",
+  "owner": {
+    "name": "Swaraj Dehuri"
+  },
+  "plugins": [
+    {
+      "name": "compass",
+      "source": "./",
+      "description": "Steers personal-project work through SDLC stages and runs a parallel learning loop that extracts reusable concepts into an Obsidian-compatible vault."
+    }
+  ]
+}
