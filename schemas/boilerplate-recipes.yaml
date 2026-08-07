@@ -1,0 +1,58 @@
+# SCHEMA: curated boilerplate recipes for /compass-new (adr-008).
+# A small, fixed, maintained list — NOT generic scaffolding tool invocation (OUT-1).
+# Each recipe: match terms (what the user might say), the fixed files compass writes
+# directly, and an optional install step (asked once, per BOOT-6/adr-007).
+# Stack not listed here -> /compass-new falls back to directory + git + /compass-init only.
+
+recipes:
+  node:
+    match: [node, javascript, js, typescript, ts]
+    files:
+      package.json: |
+        {
+          "name": "<project-name>",
+          "version": "0.1.0",
+          "private": true,
+          "main": "index.js"
+        }
+      index.js: |
+        console.log("hello, <project-name>");
+      .gitignore: |
+        node_modules/
+    install: null   # no dependencies in the minimal recipe; nothing to install
+
+  python:
+    match: [python, py]
+    files:
+      main.py: |
+        def main():
+            print("hello, <project-name>")
+
+        if __name__ == "__main__":
+            main()
+      .gitignore: |
+        __pycache__/
+        *.pyc
+        .venv/
+    install: null
+
+  rust:
+    match: [rust, rs]
+    files:
+      Cargo.toml: |
+        [package]
+        name = "<project-name>"
+        version = "0.1.0"
+        edition = "2021"
+      src/main.rs: |
+        fn main() {
+            println!("hello, <project-name>");
+        }
+      .gitignore: |
+        /target
+    install: null
+
+# `<project-name>` is substituted with the chosen directory name at write time.
+# `install: null` means no BOOT-6 confirmation is needed for that recipe. A future
+# recipe MAY set install to a command string — /compass-new then asks once before
+# running it, covering the whole scaffold (adr-007).

@@ -12,11 +12,11 @@
 
 ## Recipes & scaffolding
 
-- N3 · todo · Define the curated recipe list (adr-008) — a small fixed set of stacks, each a fixed file list (entry file, `.gitignore`, language-idiomatic minimum). Unsupported stack → fallback path (dir + git + `/compass-init` only).
+- N3 · done · Define the curated recipe list (adr-008) — a small fixed set of stacks, each a fixed file list (entry file, `.gitignore`, language-idiomatic minimum). Unsupported stack → fallback path (dir + git + `/compass-init` only). → `schemas/boilerplate-recipes.yaml` (node, python, rust; all `install: null`, no external tools). Verified: parses, all files fixed-text.
   deps: — · satisfies: BOOT-5, OUT-1
-- N4 · todo · Scaffolding procedure: create dir, `git init`, write the chosen recipe's files, ask once before any install step, then run `/compass-init` inside the new directory.
+- N4 · done · Scaffolding procedure: create dir, `git init`, write the chosen recipe's files, ask once before any install step, then run `/compass-init` inside the new directory. → already written in `commands/compass-new.md` §2 (N1), forward-referencing N3; unblocked now that N3 exists — no separate file needed.
   deps: N1, N3 · satisfies: BOOT-5, BOOT-6
-- N5 · todo · Land the feature journal at `stage: requirements` on completion (reuses `/compass-init`'s scaffold + registration, adds the feature journal `/brainstorm` would have seeded).
+- N5 · done · Land the feature journal at `stage: requirements` on completion (reuses `/compass-init`'s scaffold + registration, adds the feature journal `/brainstorm` would have seeded). → already written in `commands/compass-new.md` §3 (N1).
   deps: N4 · satisfies: BOOT-7
 
 ## Verification

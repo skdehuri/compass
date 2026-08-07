@@ -8,14 +8,16 @@ artifacts:
   tasks: docs/specs/project-bootstrap/tasks.md
 
 tasks:
-  current: [N3]
-  completed: [N1, N2]
+  current: [N6]
+  completed: [N1, N2, N3, N4, N5]
 
 decisions_log:
   - "Discovery via /brainstorm. Chose (b): a new command offered at /brainstorm's handoff, separate from discovery itself — keeps exploratory conversation apart from execution (dir creation, git init, possible installs)."
   - "Requirements approved at gate (9 BOOT/OUT bullets, review:requirements clean). See adr-007 (/compass-new as its own command, reuses /compass-init as final step) and adr-008 (boilerplate = curated recipe list, not generic scaffolding tools; graceful fallback for unsupported stacks)."
   - "ADRs approved at design gate. tasks.md drafted: N1-N2 command+handoff, N3-N5 recipes+scaffolding, N6 dogfood. All 7 BOOT + both OUT traced. N4 flagged as densest task (watch for F-3-style granularity issue) but kept as one cohesive procedure."
   - "N1-N2 built: commands/compass-new.md (guided setup + scaffold + landing) and the brainstorm handoff paragraph (offers /compass-new only when no existing project found). compass-new.md forward-references schemas/boilerplate-recipes.yaml, delivered next by N3 — expected, not a gap."
+  - "N3 built: schemas/boilerplate-recipes.yaml — node/python/rust, fixed files only, all install: null (no external tools, OUT-1 satisfied by construction). Parses clean (pyyaml)."
+  - "N4/N5 required no new files: their procedures were already written in compass-new.md (N1), forward-referencing N3; now that N3 exists both resolve without duplicating the same content in a second place. Marked done rather than writing redundant artifacts."
 
 learning_goals: []
 
@@ -37,4 +39,4 @@ open_questions:
     blocking: false
     resolved: "one confirmation for the whole automatic path, not per-package — see adr-007 consequences."
 
-next_action: /build N3 — define the curated boilerplate recipe list (schemas/boilerplate-recipes.yaml, adr-008)
+next_action: /build N6 — dogfood /compass-new (automatic + manual paths), then retro
