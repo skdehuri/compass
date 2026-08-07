@@ -19,6 +19,12 @@
   then scaffold dir + git init + minimal boilerplate + `/compass-init`) or manual (today's
   behavior). See `docs/specs/project-bootstrap/`.
 
+## Deferred findings (from feature #4 dogfood)
+
+- **BOOT-6 gap** — the install-confirmation path is spec-verified only; none of the three
+  shipped recipes (node/python/rust) carry an install step, so it's never actually exercised.
+  Add or synthetically test an install-bearing recipe before trusting it in production.
+
 ## Deferred findings (from v1 dogfood)
 
 - **F-2** — should generated artifacts retain the template budget HTML comment, or strip it?

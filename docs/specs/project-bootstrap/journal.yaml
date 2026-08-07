@@ -1,6 +1,6 @@
 feature: project-bootstrap
 entry_path: sdlc
-stage: build
+stage: retro
 
 artifacts:
   requirements: docs/specs/project-bootstrap/requirements.md
@@ -8,8 +8,8 @@ artifacts:
   tasks: docs/specs/project-bootstrap/tasks.md
 
 tasks:
-  current: [N6]
-  completed: [N1, N2, N3, N4, N5]
+  current: []
+  completed: [N1, N2, N3, N4, N5, N6]
 
 decisions_log:
   - "Discovery via /brainstorm. Chose (b): a new command offered at /brainstorm's handoff, separate from discovery itself — keeps exploratory conversation apart from execution (dir creation, git init, possible installs)."
@@ -18,6 +18,7 @@ decisions_log:
   - "N1-N2 built: commands/compass-new.md (guided setup + scaffold + landing) and the brainstorm handoff paragraph (offers /compass-new only when no existing project found). compass-new.md forward-references schemas/boilerplate-recipes.yaml, delivered next by N3 — expected, not a gap."
   - "N3 built: schemas/boilerplate-recipes.yaml — node/python/rust, fixed files only, all install: null (no external tools, OUT-1 satisfied by construction). Parses clean (pyyaml)."
   - "N4/N5 required no new files: their procedures were already written in compass-new.md (N1), forward-referencing N3; now that N3 exists both resolve without duplicating the same content in a second place. Marked done rather than writing redundant artifacts."
+  - "N6 dogfood (scratch): automatic scaffold verified end-to-end (python recipe, entry point runs), unsupported-stack fallback verified (haskell -> no invented files), manual decline verified (no files created). retro.md flagged over-budget by review:retro (36 lines); human chose trim; cut to 28, re-run clean. Known gap: BOOT-6 install-confirmation is spec-verified only — no shipped recipe has an install step to exercise it."
 
 learning_goals: []
 
@@ -39,4 +40,4 @@ open_questions:
     blocking: false
     resolved: "one confirmation for the whole automatic path, not per-package — see adr-007 consequences."
 
-next_action: /build N6 — dogfood /compass-new (automatic + manual paths), then retro
+next_action: feature complete (N1-N6 done, retro written and review-gate-clean). Extraction skipped — no vault registered (VAULT-3 nudge). Awaiting commit approval.

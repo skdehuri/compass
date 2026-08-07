@@ -21,7 +21,7 @@
 
 ## Verification
 
-- N6 · todo · Dogfood `/compass-new` on a throwaway idea — exercise both the automatic path (a supported recipe) and the manual decline — then retro.
+- N6 · done · Dogfood `/compass-new` on a throwaway idea — exercise both the automatic path (a supported recipe) and the manual decline — then retro. Also exercised the unsupported-stack fallback. retro.md flagged over-budget by review:retro; trimmed 36→28 lines, re-run clean.
   deps: N2, N5 · satisfies: (dogfooding loop)
 
 ## Out of scope (v1.1)
