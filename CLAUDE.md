@@ -30,7 +30,7 @@ compass is feature #1 of its own pipeline. It steers its own construction.
 
 - **Naming:** lowercase-kebab-case everywhere; singular preferred; no abbreviations as filenames (use frontmatter `aliases`). ADRs `adr-NNN-slug.md`, **never renumbered**.
 - **Artifact layout:** all feature artifacts live under `docs/` — per-feature files at `docs/specs/<feature>/` (journal.yaml, requirements.md, tasks.md, retro.md); ADRs project-wide at `docs/adr/`. The repo's `.claude/` holds no feature state.
-- **Doc budgets (hard):** requirements = EARS bullets only · ADR ≤ 1pg (Nygard: context/decision/alternatives 1–2 lines each, consequences) · tasks = one line each · journal decisions_log ≤ 20 words per entry (big → ADR ref) · retro ½pg bullets · concept ½pg · case study 1pg · MOC = links + 1 line each. Full table in [shared/conventions.md](shared/conventions.md).
+- **Doc budgets (hard):** requirements = EARS bullets only · ADR ≤ 1pg (Nygard: context/decision/alternatives 1–2 lines each, consequences) · tasks = one line each · journal decisions_log ≤ 20 words per entry (big → ADR ref) · retro ½pg bullets · concept ½pg · pattern ½pg · case study 1pg · MOC = links + 1 line each. Full table in [shared/conventions.md](shared/conventions.md).
 - **De-contextualization:** all generated artifacts stand alone — no session references or discussion narrative; process state lives in journal.yaml (see `shared/conventions.md`).
 
 ## Versioning

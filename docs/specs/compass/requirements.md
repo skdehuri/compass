@@ -112,7 +112,7 @@
 - CONV-1: Compass shall use lowercase-kebab-case names everywhere, preferring singular, with no abbreviations as filenames (frontmatter `aliases` instead).
 - CONV-2: Compass shall name ADRs `adr-NNN-slug.md`, store them project-wide in `docs/adr/`, number them globally, and never renumber an ADR.
 - CONV-3: When the extractor proposes a note, compass shall validate naming conventions at propose time.
-- CONV-4: Compass shall enforce per-template budgets — concept ½pg, case study 1pg, ADR 1pg, requirements EARS bullets only, retro ½pg bullets, MOC links plus one line each.
+- CONV-4: Compass shall enforce per-template budgets — concept ½pg, pattern ½pg, case study 1pg, ADR 1pg, requirements EARS bullets only, tasks one line each, journal decisions_log 20 words per entry, retro ½pg bullets, MOC links plus one line each.
 - CONV-5: Compass shall author vault notes to stand alone with no session references, linking concept notes to case studies for context rather than restating it.
 - CONV-6: Compass shall keep the plugin repo and vault repo as separate histories and shall ask before committing to either.
 

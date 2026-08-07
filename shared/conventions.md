@@ -36,7 +36,7 @@ Hard limits, not targets. Fill the slots; do not freewrite.
 | tasks | one line per task, plus its deps and satisfies |
 | journal `decisions_log` | ≤20 words per entry; big decisions point at an ADR |
 | retro | ½ page, bullets |
-| concept | ½ page · case study 1 page · MOC links + 1 line each |
+| concept | ½ page · pattern ½ page · case study 1 page · MOC links + 1 line each |
 
 If an entry needs a paragraph, it belongs in an ADR, not in the state file. A document nobody
 finishes reading has failed regardless of how complete it is.

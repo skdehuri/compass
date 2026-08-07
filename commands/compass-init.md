@@ -1,5 +1,5 @@
 ---
-description: Initialize compass in this project — create docs scaffold, inject standing rules, register globally.
+description: Initialize compass in this project — survey existing rules, create docs scaffold, register globally.
 argument-hint: "(no args)"
 ---
 

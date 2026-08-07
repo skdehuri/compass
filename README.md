@@ -108,6 +108,9 @@ flowchart TD
     consolidate --> extract
     learn -.pause.-> park["/park"]
     extract --> vault[(vault: concepts · patterns · case studies)]
+
+    capture["/capture — from any phase"] -.queued.-> extract
+    capture -.promoted.-> vault
 ```
 
 Before each SDLC document is approved, compass runs it through a checklist review gate — safe

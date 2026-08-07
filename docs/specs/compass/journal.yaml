@@ -50,6 +50,8 @@ decisions_log:
   - "/capture records anything worth keeping from any phase; candidate by default, promoted to a note on ask."
   - "Batch discipline holds: one captured item is not a batch run. EXTRACT-1, CMD-11, adr-004 amended."
 
+  - "Consistency audit: fixed compass-init description, stale B1 task, and missing pattern budget in CONV-4."
+
 learning_goals:
   - concept: claude-code-plugin-architecture
     why: building compass requires understanding plugin manifest, commands, agents, templates layout

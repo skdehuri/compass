@@ -21,7 +21,7 @@
 
 ## Phase B — plumbing commands: init, vault-init, status (build-order step 5a)
 
-- B1 · done · `/compass-init`: create `docs/specs/` + `docs/adr/`, inject CLAUDE.md standing rules, register project globally. → `commands/compass-init.md`
+- B1 · done · `/compass-init`: survey existing project rules, create `docs/specs/` + `docs/adr/`, register project globally. → `commands/compass-init.md`
   deps: A2, A4 · satisfies: CMD-1, INIT-1, INIT-2, CONFIG-2
 - B2 · done · Uninitialized-repo handling: any command offers init, never errors. → preflight in `shared/command-runtime.md`
   deps: B1 · satisfies: INIT-3
