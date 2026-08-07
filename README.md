@@ -1,11 +1,49 @@
 # compass
 
+**A compass doesn't steer the ship. It shows you where north is — you decide where to go.**
+
 A Claude Code plugin that steers personal-project work through SDLC stages, and runs a
 parallel learning loop that extracts reusable concepts into an Obsidian-compatible vault.
 
-Every generated document — requirements, ADRs, tasks, retros, vault notes — passes a
-checklist-backed review gate before you're asked to approve it, so approval means something
-more than a rubber stamp.
+You are the captain. compass handles the mechanical work — scaffolding, tracking state,
+checking documents, remembering where you left off — so your attention stays on design,
+judgment, and evaluation. Every generated document passes a checklist-backed review gate
+before you're asked to approve it, so approval means something more than a rubber stamp.
+
+## Who holds the wheel
+
+There are two ways to work with an AI, and the line between them shifts quietly if nobody
+is watching it:
+
+- **Offloading** — you describe a problem, the AI produces a solution, you accept it without
+  understanding it.
+- **Augmenting** — the AI handles the tedious and mechanical parts while you keep design,
+  judgment, and evaluation.
+
+> Productivity going up while understanding stays flat isn't a win — it's technical debt on
+> your own skills. Productivity going up because you're freed to think at a higher level is
+> genuinely valuable.
+
+Some skills atrophy if you stop exercising them: debugging from first principles, holding a
+large codebase in your head, recognising when a working solution is architecturally bad,
+estimating difficulty and spotting hidden complexity. Others get sharper with these tools:
+systems thinking, reading code critically, knowing what good looks like.
+
+compass is built to push toward the second column. Concretely, today:
+
+- **Nothing advances without you.** Every stage ends at an approval gate.
+- **The AI recommends, you decide.** Review checklists split mechanical items (auto-fixed or
+  flagged) from judgment calls, which are always yours.
+- **Ambiguity is recorded, not silently resolved.** Open questions go in the journal; the
+  blocking ones hold the gate.
+- **Tradeoffs are written down.** Every ADR names its rejected alternatives, so a decision can
+  be interrogated later.
+- **Explain-back gates** in the learning path — you advance by explaining it, not by reading it.
+
+These are principles, not machinery — see [`shared/principles.md`](shared/principles.md). Every
+command applies them; there's no mode to switch on and nothing to configure. A guardrail you
+can't control is just the AI steering in a different hat, so compass keeps the wheel in your
+hands by default rather than by setting.
 
 ## What it does
 

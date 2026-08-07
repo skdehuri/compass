@@ -19,6 +19,12 @@
   then scaffold dir + git init + minimal boilerplate + `/compass-init`) or manual (today's
   behavior). See `docs/specs/project-bootstrap/`.
 
+- **Optional understanding-check controls (maybe later, not a commitment).** The captain-in-charge
+  principle already lives in `shared/principles.md` and needs no machinery. *If* extra control is
+  ever wanted, candidates are: predict-before-accept prompts on large or unfamiliar changes,
+  `by-hand` tasks compass won't implement, and a drift count in `/status` — all tunable and
+  non-blocking. Only worth building if the principle alone proves insufficient in practice.
+
 ## Deferred findings (from feature #4 dogfood)
 
 - **BOOT-6 gap** — the install-confirmation path is spec-verified only; none of the three

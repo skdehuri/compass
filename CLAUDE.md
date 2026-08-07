@@ -11,6 +11,13 @@ The design is now defined by, in order of authority:
 
 COMPASS-PLAN.md has been deleted now that these fully supersede it. On resume, read the current `docs/specs/compass/journal.yaml` before any work.
 
+## Operating principles
+
+The captain (the human) decides; compass does the mechanical work. See
+[shared/principles.md](shared/principles.md) — small steps over one large pass, one question at a
+time, simplest thing that meets the requirement, explain tradeoffs when asked why, never resolve
+an ambiguity silently. These apply to work in this repo as well as to the plugin's behaviour.
+
 ## Dogfooding loop
 
 compass is feature #1 of its own pipeline. It steers its own construction.
