@@ -47,6 +47,9 @@ decisions_log:
   - "Pattern note type added for reusable techniques with code; distinct from concepts and case studies."
   - "Cleanup had deleted shipped features' requirements with their process files; REVIEW-1..9 and CMD-14 restored."
 
+  - "/capture records anything worth keeping from any phase; candidate by default, promoted to a note on ask."
+  - "Batch discipline holds: one captured item is not a batch run. EXTRACT-1, CMD-11, adr-004 amended."
+
 learning_goals:
   - concept: claude-code-plugin-architecture
     why: building compass requires understanding plugin manifest, commands, agents, templates layout

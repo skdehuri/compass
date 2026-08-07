@@ -136,6 +136,11 @@ heading mid-voyage is seamanship, not failure.
 
 Once you're underway, `/build` continues the work and `/status` shows where everything stands.
 
+**Spotted something worth keeping, mid-anything?** `/capture <thing>` works in any phase — a
+technique you noticed while reading code, an insight during brainstorming, a gap you don't want to
+chase right now. It logs one line and gets out of the way; the real note is written at the next
+extraction batch. Ask for it now and it writes now.
+
 ## Commands
 
 | Command | Does |
@@ -152,6 +157,7 @@ Once you're underway, `/build` continues the work and `/status` shows where ever
 | `/retro` | Verify vs spec, run the learning gate, write a retro, batch extraction |
 | `/learn <concept>` | Start or resume a learning loop for a concept |
 | `/park <concept>` | Pause a learning loop, recorded in the vault tracker |
+| `/capture <thing>` | Keep something worth keeping, from any phase — queued for the next extraction batch |
 
 ## Crew
 

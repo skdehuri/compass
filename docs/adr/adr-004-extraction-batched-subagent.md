@@ -20,7 +20,8 @@ Run extraction as a dedicated subagent with its own prompt and vault conventions
 
 ## Consequences
 
-- Extraction is always the tail of retro/consolidate; there is no `/extract` command (CMD-11).
+- The extraction batch is always the tail of retro/consolidate; there is no `/extract` command (CMD-11).
+- Later amended: `/capture` (CMD-15) records a single item from any phase, and the captain may promote it to a note immediately. The batch discipline is unchanged — one item is not a batch run.
 - The subagent needs read access to the feature's journal + vault tracker, and write access only to vault proposals — never product code (EXTRACT-6).
 - Naming is validated at propose time (CONV-3); fuzzy-matching against `.tracker.yaml` keys prevents fragmentation (EXTRACT-5).
 - `.tracker.yaml` is written only at retro/consolidate as one read-modify-write (STATE-5), aligning tracker updates with the approval batch.

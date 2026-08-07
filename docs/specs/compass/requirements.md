@@ -29,6 +29,8 @@
 - BRIDGE-1: When the user graduates a learning concept into a feature, compass shall start an SDLC feature with learning_goals pre-filled from that concept.
 - BRIDGE-2: When a knowledge gap is identified mid-build, compass shall log it as a `status: seen` candidate without interrupting the build flow.
 - BRIDGE-3: When an SDLC feature reaches retro, compass shall surface the accumulated `seen` candidates from that feature.
+- BRIDGE-4: Compass shall allow capturing a candidate from any phase, recording it in whichever state file is at hand or in the vault tracker when none exists, without interrupting the work.
+- BRIDGE-5: Where the captain asks for a captured item to be written now, or where no extraction batch is coming, compass shall write the note immediately rather than deferring it.
 
 ## Vaults & tracker
 
@@ -43,7 +45,7 @@
 
 ## Extraction
 
-- EXTRACT-1: Compass shall batch extraction as a single propose-and-approve step at retro or consolidate.
+- EXTRACT-1: Compass shall batch extraction as a single propose-and-approve step at retro or consolidate, except where the captain promotes a captured item directly.
 - EXTRACT-2: When a concept recurs across two or more projects, compass shall propose a full concept note.
 - EXTRACT-3: When a concept occurs for the first time, compass shall propose a stub only.
 - EXTRACT-4: Compass shall run extraction as a dedicated subagent with its own prompt and vault conventions.
@@ -87,10 +89,11 @@
 - CMD-8: Compass shall provide `/learn <concept>` starting or resuming a learning loop from learning.yaml.
 - CMD-9: Compass shall provide `/park` pausing a learning loop with a tracker entry.
 - CMD-10: Compass shall not provide a standalone `/resume` command, and build and learn shall resume inherently from state.
-- CMD-11: Compass shall not provide a standalone `/extract` command, and extraction shall run as the tail of retro or consolidate.
+- CMD-11: Compass shall not provide a standalone `/extract` command, and the extraction batch shall run only as the tail of retro or consolidate. Capturing or promoting a single item (CMD-15) is not a batch run.
 - CMD-12: Compass shall provide `/feature <name>` starting work that carries a decision worth recording, entering the path at discovery.
 - CMD-13: Compass shall provide `/fix <description>` starting work that carries no such decision, entering the path at build.
 - CMD-14: Compass shall provide `/compass-new <name>` bootstrapping a new project — guided setup, then directory, git, boilerplate, and per-project setup.
+- CMD-15: Compass shall provide `/capture <thing>` recording something worth keeping from any phase, without interrupting the work in progress.
 
 ## Review gates
 

@@ -24,3 +24,17 @@ When a knowledge gap surfaces mid-build, **do not stop to learn it**:
   concept slug + one line). Building continues uninterrupted (BRIDGE-2).
 - At `/retro`, these accumulated `seen` candidates are **surfaced** (BRIDGE-3) — for the extractor
   batch, and as a prompt to consider `/learn <concept>` later. The user decides; nothing is forced.
+
+## Capture from anywhere (BRIDGE-4)
+
+The same mechanism works from **any phase, for anything worth keeping** — not only gaps found
+during build. An insight in brainstorming, a technique spotted while reading code, a pattern that
+surfaces mid-discussion: `/capture` queues it as a candidate wherever state happens to live
+(feature journal, learning round, or the vault tracker if neither exists).
+
+Two rules hold regardless of where it came from:
+
+- **Capturing never interrupts.** It is one line; the work continues.
+- **The captain may promote it.** Default is a candidate for the next batch, but when the captain
+  asks for the note — or when no batch is coming, as in a standalone discussion — write it then.
+  Refusing on the grounds of "wrong phase" would be the tool overriding the captain.
