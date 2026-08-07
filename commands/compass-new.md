@@ -28,7 +28,7 @@ The user may answer all, some, or accept every default outright.
 2. `git init` if chosen.
 3. Look up the chosen language/framework in the **curated recipe list** (`schemas/boilerplate-recipes.yaml`). If found, write that recipe's fixed files (entry file, `.gitignore`, language-idiomatic minimum). **If not found**, say so plainly and fall back to directory + git only — never invoke an external scaffolding tool (adr-008).
 4. If the recipe has an install step (e.g. `npm install`), **ask once** before running it — one confirmation for the whole scaffold, not per package (adr-007).
-5. Run `/compass-init` inside the new directory (docs scaffold, CLAUDE.md standing rules — unchanged from its existing behavior, no extra seeding — global registration).
+5. Run `/compass-init` inside the new directory (docs scaffold + global registration). It writes no `CLAUDE.md` — that file is the captain's to create if they want one (INIT-2).
 
 ## 3 · Land at requirements (BOOT-7)
 

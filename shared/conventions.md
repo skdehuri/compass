@@ -4,6 +4,11 @@
 
 # Conventions (plugin-enforced)
 
+**Scope: these govern compass's own generated artifacts only** — journal, requirements, ADRs,
+tasks, retro, and vault notes. The project's code and documentation follow the project's own
+conventions, which always win (`shared/principles.md` §6). Compass never rewrites existing
+project files to match these.
+
 ## Naming (CONV-1)
 
 - **lowercase-kebab-case everywhere**; **singular** preferred.

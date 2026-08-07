@@ -36,6 +36,8 @@ decisions_log:
   - "captain-in-charge landed as a core principle (shared/principles.md), not a feature or command."
   - "Cleanup: deleted shipped features' spec folders; docs/ down from 54% to 45% of repo."
   - "Added budgets for tasks.md and journal decisions_log; full table in shared/conventions.md."
+  - "Compass is a guest: reads project rules first, never overrides them; compass conventions cover only its own artifacts."
+  - "Compass never writes CLAUDE.md (INIT-2); commands find state via docs/specs/*/journal.yaml. Costs implicit resume."
 
 learning_goals:
   - concept: claude-code-plugin-architecture

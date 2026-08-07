@@ -20,7 +20,7 @@ Add **`/compass-new <name>`** as its own command. `/brainstorm` offers it at the
 
 ## Consequences
 
-- Compass's command count grows from 9 to 10; `/compass-new` reuses `/compass-init` as its final step rather than duplicating its logic (idempotent scaffold, CLAUDE.md injection, global registration).
-- `/compass-new`'s CLAUDE.md injection is exactly `/compass-init`'s existing standing-rules block — no idea-specific seeding beyond that, to avoid scope creep (resolves the "Claude setup" open question).
+- Compass's command count grows from 9 to 10; `/compass-new` reuses `/compass-init` as its final step rather than duplicating its logic (idempotent scaffold, global registration).
+- Later amended: neither command writes `CLAUDE.md` — see INIT-2. The "Claude setup" question resolves as *nothing* beyond the docs scaffold; that file stays the captain's.
 - Any dependency-install step asks once, covering the whole automatic path — not per-package (BOOT-6; resolves the install-confirmation open question).
 - `shared/command-runtime.md`'s preflight (INIT-3) does not apply to `/compass-new` — absence of a project is its trigger, not an error condition.

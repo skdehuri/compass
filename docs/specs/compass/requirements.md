@@ -63,9 +63,13 @@
 
 - CONFIG-1: Compass shall maintain a global config at `~/.claude/compass/config.yaml` holding a vaults registry, a projects registry, and model_hints.
 - CONFIG-2: When compass runs for the first time ever, compass shall ask for the vault path once.
-- INIT-1: When `/compass-init` runs, compass shall create `docs/specs/` and `docs/adr/`, inject CLAUDE.md standing rules, and register the project in the global registry.
-- INIT-2: The CLAUDE.md standing rules injected by init shall instruct reading journal.yaml on resume and updating state after tasks or decisions before ending a turn.
+- INIT-1: When `/compass-init` runs, compass shall create `docs/specs/` and `docs/adr/` and register the project in the global registry.
+- INIT-2: Compass shall not write to a project's `CLAUDE.md`, and shall locate feature state by reading `docs/specs/*/journal.yaml` instead.
 - INIT-3: If a command runs in an uninitialized repo, then compass shall offer to initialize and shall not error.
+- INIT-4: When `/compass-init` runs, compass shall read the project's existing rules, style configs, and documentation layout before writing anything, and shall report what it found.
+- INIT-5: Compass shall not modify or override a project's existing rules or conventions.
+- INIT-6: Where the project already has a home for decisions or specs, compass shall adopt that location rather than creating its own.
+- CONV-7: Compass conventions shall govern only compass-generated artifacts; the project's own code and documentation shall follow the project's conventions.
 
 ## Commands
 

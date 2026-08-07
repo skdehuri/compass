@@ -7,7 +7,8 @@
 
 Every command applies `shared/principles.md` — the captain decides, compass does the mechanical
 work, small steps over one large pass, one question at a time, simplest thing that meets the
-requirement, explain tradeoffs when asked why. These govern *how* a command behaves; the rules
+requirement, explain tradeoffs when asked why, and **compass is a guest in an existing project**
+(read its rules first; never override them). These govern *how* a command behaves; the rules
 below govern what it checks.
 
 ## Preflight: uninitialized repo (INIT-3)
