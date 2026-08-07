@@ -7,6 +7,18 @@ argument-hint: "(no args)"
 
 Execute the build stage (CMD-6). First apply `shared/command-runtime.md` (preflight + model-hint tip — routine build hints the **mid** tier; risky-flagged tasks hint **strong**).
 
+## Entry
+
+`/build` executes work already in flight. If nothing is, the captain declares the work type by
+choosing the entry command — compass never classifies it silently:
+
+- **`/feature <name>`** — carries a decision worth recording; walks the full path.
+- **`/fix <description>`** — carries none; seeds a journal at `stage: build` and lands here.
+
+A `/fix` that turns out to need a decision moves to `stage: design` and picks up `/spec`.
+
+## Resuming
+
 There is no `/resume` — build resumes inherently from state (CMD-10):
 
 1. **Read `docs/specs/<feature>/journal.yaml`** and its `tasks.md`. Pick the next task(s) whose `deps` are all `done` and whose gate isn't blocked (apply `shared/command-runtime.md` gate rules).

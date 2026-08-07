@@ -17,6 +17,7 @@ A **stage** is:
 ```
 name:     <stage-slug>
 produces: [ <artifact>, ... ]       # what this stage writes (may be empty)
+entry:    true                      # optional — a valid starting stage, not just the first one
 gate:     none | approval | review:<artifact> | <condition>   # what must pass before advancing
                                     # approval  -> human OK required
                                     # review:<artifact> -> checklist gate before approval (RVW-1)

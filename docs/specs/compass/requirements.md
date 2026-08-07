@@ -19,6 +19,10 @@
 - PATH-10: When the learning consolidate stage runs, compass shall perform a recall check and shall run extraction.
 - PATH-11: While an SDLC feature carries learning_goals, compass shall enforce a learning gate at verify requiring a quiz or explain-back before the stage passes.
 - PATH-12: The learning path shall operate independently of any project.
+- PATH-13: Where work carries no decision worth recording, compass shall allow entry at the build stage and shall not require requirements, ADRs, or tasks.
+- PATH-14: When such work grows to need a design decision, compass shall move the stage back and resume the full path without losing journal state.
+- PATH-15: Compass shall take the entry stage from the command the captain chose and shall not classify work as small or large on its own.
+- PATH-16: Compass shall record the declared work type in journal.yaml.
 
 ## Bridge (bidirectional)
 
@@ -84,6 +88,8 @@
 - CMD-9: Compass shall provide `/park` pausing a learning loop with a tracker entry.
 - CMD-10: Compass shall not provide a standalone `/resume` command, and build and learn shall resume inherently from state.
 - CMD-11: Compass shall not provide a standalone `/extract` command, and extraction shall run as the tail of retro or consolidate.
+- CMD-12: Compass shall provide `/feature <name>` starting work that carries a decision worth recording, entering the path at discovery.
+- CMD-13: Compass shall provide `/fix <description>` starting work that carries no such decision, entering the path at build.
 
 ## Conventions (plugin-enforced)
 

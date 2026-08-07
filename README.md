@@ -85,15 +85,16 @@ Then, in any project:
 
 ```mermaid
 flowchart TD
-    idea([idea]) --> brainstorm["/brainstorm"]
-    brainstorm -->|existing project| spec
-    brainstorm -->|no project yet| new["/compass-new"]
-    new --> spec
+    feature["/feature — has a decision"] --> spec
+    fix["/fix — has none"] --> build
+    idea([idea, no project yet]) --> brainstorm["/brainstorm"] --> new["/compass-new"] --> spec
 
     subgraph sdlc [SDLC path — each stage: review gate, then approval]
-        spec["/spec"] --> reqs[requirements] --> adrs[ADRs] --> tasks[tasks]
-        tasks --> build["/build (loop)"] --> retro["/retro"]
+        spec["/spec"] --> stages[requirements → ADRs → tasks]
+        stages --> build["/build (loop)"] --> retro["/retro"]
     end
+
+    fix -.decision surfaces.-> spec
 
     subgraph learning [Learning path]
         learn["/learn"] --> ground[ground: Feynman gate] --> apply[apply: throwaway code]
@@ -111,6 +112,27 @@ flowchart TD
 Before each SDLC document is approved, compass runs it through a checklist review gate — safe
 issues get auto-fixed, everything else is flagged for you to decide.
 
+## Charting your course
+
+You set the heading by picking the command — compass never guesses at it. The test is
+**"is there a decision worth recording?"**, not how big the change looks.
+
+| The work | Set course with | Where it takes you |
+|---|---|---|
+| A real choice to make — new capability, a design fork | `/feature <name>` | The full passage: discovery → requirements → ADRs → tasks → build → retro, gated at every step |
+| A bug fix, a tweak, a mechanical refactor | `/fix <description>` | Straight to build. No requirements, no ADRs, no tasks — your description is the requirement |
+| Learning a concept rather than shipping it | `/learn <concept>` | frame → ground → apply → stretch → consolidate, independent of any project |
+| An idea with no project yet | `/brainstorm <idea>` | Discovery, then an offer to scaffold the project with `/compass-new` |
+
+Size isn't the test. A 300-line mechanical refactor belongs in `/fix`; a five-line change picking
+between two auth models belongs in `/feature`.
+
+**Course correction is expected.** A `/fix` that turns out to need a decision moves to
+`stage: design` and picks up the full path — the journal carries forward, nothing is lost. Changing
+heading mid-voyage is seamanship, not failure.
+
+Once you're underway, `/build` continues the work and `/status` shows where everything stands.
+
 ## Commands
 
 | Command | Does |
@@ -119,6 +141,8 @@ issues get auto-fixed, everything else is flagged for you to decide.
 | `/compass-new <name>` | Bootstrap a brand-new project — guided setup, then scaffold directory, git, boilerplate, and compass |
 | `/compass-vault-init <path>` | Scaffold a learning vault (folders, tracker, MOC, git init) |
 | `/status` | Active features + stages, learning horizon, stale concepts, parked items, open questions |
+| `/feature <name>` | Start work that carries a decision — walks the full path from discovery to retro |
+| `/fix <description>` | Start work that carries none — straight to build, no spec stages |
 | `/brainstorm <idea>` | Discovery on an idea, ends proposing requirements |
 | `/spec <feature>` | Requirements → ADRs → tasks, with a review + approval gate between each |
 | `/build` | Execute the next task(s), show evidence, update state |

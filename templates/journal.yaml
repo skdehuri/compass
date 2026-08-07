@@ -4,6 +4,7 @@
 
 feature: <feature-slug>
 entry_path: sdlc            # sdlc | learning
+work_type: feature          # feature (/feature — has a decision to record) | fix (/fix — none)
 stage: <stage>             # current stage in the path's sequence
 
 artifacts:

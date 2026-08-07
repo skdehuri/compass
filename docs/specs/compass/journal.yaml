@@ -39,6 +39,10 @@ decisions_log:
   - "Compass is a guest: reads project rules first, never overrides them; compass conventions cover only its own artifacts."
   - "Compass never writes CLAUDE.md (INIT-2); commands find state via docs/specs/*/journal.yaml. Costs implicit resume."
 
+  - "Small work enters at stage: build, skipping spec stages; no third path. Grows by moving stage backward."
+  - "Entry test is \"is there a decision to record?\", not size — see /feature and /fix."
+  - "Captain declares work type by choosing /feature or /fix; compass never classifies work itself."
+
 learning_goals:
   - concept: claude-code-plugin-architecture
     why: building compass requires understanding plugin manifest, commands, agents, templates layout

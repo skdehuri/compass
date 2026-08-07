@@ -29,6 +29,7 @@ stages:
   - name: build
     produces: [product-code, evidence]
     gate: none
+    entry: true             # valid entry point — small work starts here, skipping the spec stages
     notes: execute next task(s) from journal; show evidence; update state (CMD-6)
 
   - name: verify
