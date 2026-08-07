@@ -11,6 +11,15 @@ concepts:
     last_touched: <YYYY-MM-DD>        # drives staleness
     note: concepts/<domain>/<concept-slug>.md   # null until a note exists
 
+patterns:
+  <pattern-slug>:
+    status: seen             # same lifecycle as concepts
+    concepts: [<concept-slug>]        # the ideas this technique applies
+    language: <language or "any">
+    seen_in: [<project-or-feature>]
+    last_touched: <YYYY-MM-DD>
+    note: patterns/<domain>/<pattern-slug>.md
+
 case_studies:
   <case-study-slug>:
     concepts: [<concept-slug>]

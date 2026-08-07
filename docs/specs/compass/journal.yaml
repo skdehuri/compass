@@ -43,6 +43,10 @@ decisions_log:
   - "Entry test is \"is there a decision to record?\", not size — see /feature and /fix."
   - "Captain declares work type by choosing /feature or /fix; compass never classifies work itself."
 
+  - "Three agents now: extractor, reviewer (fresh-context review — writer must not grade itself), scout (read-only project survey)."
+  - "Pattern note type added for reusable techniques with code; distinct from concepts and case studies."
+  - "Cleanup had deleted shipped features' requirements with their process files; REVIEW-1..9 and CMD-14 restored."
+
 learning_goals:
   - concept: claude-code-plugin-architecture
     why: building compass requires understanding plugin manifest, commands, agents, templates layout

@@ -9,15 +9,14 @@ Set up compass for the current project (INIT-1). Apply `shared/command-runtime.m
 
 1. **Confirm a project root.** Use the git repo root if present; otherwise the cwd. If not a git repo, tell the user and offer `git init` — do not require it.
 
-2. **Read the project's existing rules first** (`shared/principles.md` §6). Compass is a guest —
-   look before writing:
-   - `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `README.md` — existing standing rules and workflow
-   - linter/formatter/editor configs — the project's actual code style
-   - where decisions and specs already live (`doc/decisions/`, `rfcs/`, `architecture/`, …)
+2. **Survey the project first** (`shared/principles.md` §6). Compass is a guest — look before
+   writing. Send the `scout` subagent (`agents/scout.md`) to report the project's standing rules,
+   code style, naming in practice, where documentation already lives, and its test/build commands.
 
-   Report what was found in one line each. **Adopt the project's locations and naming rather than
-   imposing compass's defaults** — if ADRs already live somewhere with their own numbering, use
-   that. Compass's own conventions apply only to artifacts compass generates.
+   Show the captain what it found. **Adopt the project's locations and naming rather than imposing
+   compass's defaults** — if decisions already live somewhere with their own numbering, use that.
+   Compass's own conventions apply only to artifacts compass generates. Surface any conflicts the
+   scout reports; do not resolve them silently.
 
 3. **Create the docs scaffold** (idempotent — skip what exists; skip entirely if step 2 found the
    project already has homes for these):

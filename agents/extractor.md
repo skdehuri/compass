@@ -36,6 +36,10 @@ propose-and-approve step at the tail of `/retro` (SDLC) or `/learn` consolidate 
 4. **Case study** — propose one case-study note (`templates/case-study.md`) capturing the feature as
    evidence, linking up to the concept atoms it illustrates. Concept notes link to it for context;
    never restate the context inside the concept note (CONV-5).
+4b. **Patterns** — where the work produced a **reusable technique with code** — something you would
+   reach for on a different project — propose a pattern note (`templates/pattern.md`) into
+   `patterns/<domain>/`. A pattern is a technique plus its smallest illustrative snippet; a concept
+   is the idea behind it. Propose one only if it would genuinely transfer, not because code exists.
 5. **MOC** — if a domain branch reaches ~3+ members with this batch, propose a MOC index note for it,
    and not before (VAULT-7).
 6. **Respect budgets** — concept ≤½pg, case study ≤1pg, MOC = links + 1 line each (CONV-4). Fill
@@ -43,9 +47,12 @@ propose-and-approve step at the tail of `/retro` (SDLC) or `/learn` consolidate 
 
 ## Approve & write
 
-Before presenting, run each proposed note through its review gate (`shared/review-gate.md` with
-`checklists/concept.md` / `checklists/case-study.md`): apply safe auto-fixes, and carry any flags
-and judgment items into the batch so the human decides them at the same single approval point.
+Before presenting, self-check each proposed note against `checklists/concept.md` /
+`checklists/case-study.md`: apply safe auto-fixes, and carry flags and judgment items into the
+batch so the captain decides them at the same single approval point.
+
+This is a first pass, not the review gate — you cannot spawn the `reviewer` subagent, and
+self-review is weak review. The calling command runs the independent gate on your batch.
 
 Present all proposals as **one batch** for a single approval (~30s). On approval:
 

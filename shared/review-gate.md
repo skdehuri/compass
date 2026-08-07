@@ -5,6 +5,11 @@
 
 Run when a stage completes a reviewable artifact, before its approval gate.
 
+**Delegate to the `reviewer` subagent** (`agents/reviewer.md`) rather than running these steps in
+the context that wrote the artifact (REVIEW-9). The writer knows what it meant and reads intent
+into gaps a fresh reader would catch. The steps below are what the reviewer performs; the caller
+presents its report and runs the approval gate.
+
 ## 1 · Evaluate auto items (RVW-5..7)
 
 Load `checklists/<artifact>.md`. For each `auto` item, in order, evaluate against the artifact and

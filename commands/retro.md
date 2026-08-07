@@ -18,5 +18,6 @@ Retro stage of the SDLC path (CMD-7). First apply `shared/command-runtime.md` (p
 5. **Batch extraction** (EXTRACT-1) — the single propose-and-approve point. Invoke the **extractor subagent** (`agents/extractor.md`) to propose vault notes: stub on first occurrence, full note on recurrence across 2+ projects. Approve as one batch; the extractor writes only to the vault, never product code.
    - If **no vault** is registered, skip extraction with a one-line nudge (VAULT-3).
    - The extractor writes `.tracker.yaml` once, read-modify-write, at this point (STATE-5).
+   - The extractor self-checks its notes but cannot run the independent gate. Send its batch through the `reviewer` subagent (`checklists/concept.md` / `checklists/case-study.md`) before presenting for approval.
 
 6. Update `journal.yaml` (stage, decisions, resolved questions). Ask before committing either repo (`shared/conventions.md`).

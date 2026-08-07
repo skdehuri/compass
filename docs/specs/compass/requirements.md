@@ -90,6 +90,19 @@
 - CMD-11: Compass shall not provide a standalone `/extract` command, and extraction shall run as the tail of retro or consolidate.
 - CMD-12: Compass shall provide `/feature <name>` starting work that carries a decision worth recording, entering the path at discovery.
 - CMD-13: Compass shall provide `/fix <description>` starting work that carries no such decision, entering the path at build.
+- CMD-14: Compass shall provide `/compass-new <name>` bootstrapping a new project — guided setup, then directory, git, boilerplate, and per-project setup.
+
+## Review gates
+
+- REVIEW-1: Where a stage produces a reviewable artifact, compass shall run a review gate on that artifact before that stage's approval gate.
+- REVIEW-2: Compass shall back each reviewable artifact type with a checklist of at most seven items, each classed `auto` or `judgment`.
+- REVIEW-3: When a review gate runs, compass shall evaluate every `auto` item and report a result per item.
+- REVIEW-4: When an `auto` item fails and its fix is deterministic, meaning-preserving, and visible in the diff, compass shall apply the fix and report it.
+- REVIEW-5: If an `auto` fix would lose content or choose between alternatives, then compass shall flag it for the captain rather than applying it.
+- REVIEW-6: Compass shall present every `judgment` item to the captain and shall not decide it, offering a recommendation where it has one.
+- REVIEW-7: When an amendment is made, compass shall log it and re-run the affected `auto` checks.
+- REVIEW-8: Compass shall not pass a review gate while any `auto` item is failing or any `judgment` item is undecided.
+- REVIEW-9: Compass shall run review gates in a context separate from the one that produced the artifact.
 
 ## Conventions (plugin-enforced)
 
@@ -110,7 +123,8 @@
 
 ## Deliverables
 
-- DELIV-1: Compass shall ship eight templates — concept, case-study, moc, adr, requirements, retro, journal skeleton, learning skeleton.
+- DELIV-1: Compass shall ship nine templates — concept, pattern, case-study, moc, adr, requirements, retro, journal skeleton, learning skeleton.
+- DELIV-3: Compass shall store reusable techniques as pattern notes, distinct from the concepts they apply and from the case studies that evidence them.
 - DELIV-2: Each template shall carry its budget as a top comment.
 
 ## Explicitly out of scope (v1)

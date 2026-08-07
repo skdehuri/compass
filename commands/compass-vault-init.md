@@ -11,6 +11,7 @@ Scaffold a vault at `$ARGUMENTS` (CMD-2, VAULT-1). A vault = path + tracker + ex
 
 2. **Create the shallow folder layout** (VAULT-6 — hierarchy lives in metadata, not folder depth):
    - `concepts/` (domains become subfolders lazily, e.g. `concepts/<domain>/`)
+   - `patterns/` (reusable techniques with code; same lazy `patterns/<domain>/` shape)
    - `case-studies/`
 
 3. **Seed the tracker** from `schemas/tracker.yaml` as `.tracker.yaml` at the vault root — but only the empty shell (`concepts: {}`, `case_studies: {}`). Trackers fill lazily on first write (VAULT-5); never require entries up front.
