@@ -20,6 +20,22 @@ doc came to be, no context addressed to an audience of one. Discussion context b
 the same to someone who wasn't in the room. Detection is mechanical, but removal is content loss —
 so review checklists carry this as `auto:flag`, never `auto:fix` (adr-006).
 
+## Doc budgets (CONV-4)
+
+Hard limits, not targets. Fill the slots; do not freewrite.
+
+| Artifact | Budget |
+|---|---|
+| requirements | EARS bullets only, no prose |
+| ADR | ≤1 page — context/decision/alternatives 1–2 lines each |
+| tasks | one line per task, plus its deps and satisfies |
+| journal `decisions_log` | ≤20 words per entry; big decisions point at an ADR |
+| retro | ½ page, bullets |
+| concept | ½ page · case study 1 page · MOC links + 1 line each |
+
+If an entry needs a paragraph, it belongs in an ADR, not in the state file. A document nobody
+finishes reading has failed regardless of how complete it is.
+
 ## Two repos, two histories (CONV-6)
 
 The plugin/project repo and any vault are **separate repos with separate histories**.

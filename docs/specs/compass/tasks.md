@@ -1,5 +1,5 @@
 <!-- Tasks for compass v1. Each task: id, one-line intent, deps, satisfies (req IDs), status.
-     Status: todo | doing | done. Ordered by build-order (COMPASS-PLAN §Build order steps 4-7).
+     Status: todo | doing | done. Ordered by build phase.
      Traceability: every requirement should appear under at least one task's "satisfies". -->
 
 # Compass v1 — tasks

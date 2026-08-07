@@ -1,80 +1,41 @@
 # journal.yaml — per-feature state (position + running record of decisions/questions).
 # Feature #1: compass itself (dogfooding). Read on resume; update before ending a turn.
-# Schema: COMPASS-PLAN.md §State files.
+# Schema: templates/journal.yaml. Budget: decisions_log ≤20 words per entry.
 
 feature: compass
 entry_path: sdlc
-stage: build
+stage: retro
 
 artifacts:
   requirements: docs/specs/compass/requirements.md
-  adrs: docs/adr/     # adr-001..004 written; more as needed
-  tasks: docs/specs/compass/tasks.md   # approved; Phase A done
-  templates: templates/                # 8 templates (A1/A2)
-  schemas: schemas/                    # tracker.yaml, config.yaml (A3/A4)
-  paths: paths/                        # path-schema.md + sdlc/learning defs (A5/A6)
-  commands: commands/                  # all 9: init, vault-init, status, brainstorm, spec, build, retro, learn, park
-  agents: agents/extractor.md          # extractor subagent (E1)
-  shared: shared/                      # command-runtime (B2/B5/C4), bridge (E2/E3), conventions (E4)
+  adrs: docs/adr/                      # adr-001..008
+  tasks: docs/specs/compass/tasks.md
+  templates: templates/                # 8 templates
+  checklists: checklists/              # 6 review checklists + format
+  schemas: schemas/                    # tracker, config, boilerplate-recipes
+  paths: paths/                        # path-schema + sdlc/learning definitions
+  commands: commands/                  # all 10
+  agents: agents/extractor.md
+  shared: shared/                      # principles, command-runtime, review-gate, bridge, conventions
 
 tasks:
   current: []
   completed:
-    - bootstrap repo (git init, .gitignore)
-    - plugin skeleton (.claude-plugin/plugin.json v0.1.0, commands/agents/templates dirs)
-    - CLAUDE.md standing rules + dogfood loop
-    - journal.yaml (this file)
-    - adopted docs/ artifact layout (docs/specs/<feature>/ + docs/adr/)
-    - drafted requirements.md (EARS) — approved as-is at human review gate
-    - wrote ADRs adr-001..004 (vaults-as-config, two-path+bridge, docs-layout, extraction-subagent)
-    - committed requirements + ADRs to plugin repo (a28181a)
-    - drafted tasks.md (phases A-F, traceable to req IDs) — approved + committed (b0bc384)
-    - Phase A done: 8 templates (templates/), tracker+config schemas (schemas/), path abstraction + sdlc/learning defs (paths/)
-    - Phase A committed (61ce156)
-    - Phase B done: /compass-init, /compass-vault-init, /status commands; shared/command-runtime.md for preflight + model-hint tips
-    - Phase B committed (661ab23)
-    - Phase C done: /brainstorm, /spec, /build, /retro commands; open-questions gating added to shared/command-runtime.md. /retro extraction step deferred to E1 (extractor subagent).
-    - Phase C committed (00553e3)
-    - Phase D done: /learn (with embedded stage behaviors + no-vault-at-consolidate), /park. No-vault degradation split across learn.md (VAULT-4) + retro.md (VAULT-3).
-    - Phase D committed (9423caf)
-    - Phase E done: agents/extractor.md subagent (E1); shared/bridge.md (E2/E3) wired into learn/build/retro; shared/conventions.md (E4). /retro extraction caveat cleared now that extractor exists (C5 fully done).
+    - v1 — all 10 commands, extractor subagent, templates, schemas, paths, checklists
+    - review gates on every generated artifact (adr-005/006)
+    - /compass-new project bootstrap with curated recipes (adr-007/008)
+    - captain-in-charge principles, applied by every command
+    - plugin installable via .claude-plugin/marketplace.json
 
 decisions_log:
-  - "Phase D committed (9423caf)."
-  - "Extractor built as a Claude Code subagent (agents/extractor.md) with tools Read/Grep/Glob/Write/Edit; product-code boundary enforced via prompt (no path-scoping in tools list)."
-  - "Bridge (E2/E3) and conventions (E4) factored into shared/ docs, wired by reference into commands rather than duplicated."
-  - "Deleted COMPASS-PLAN.md; requirements.md + ADRs + tasks.md now the source of truth. CLAUDE.md repointed."
-  - "Dogfood dry-run (scratch, isolated from real repo/global config): ran full SDLC path on throwaway 'wc-lite' feature (init->vault-init->spec->build->retro->status) + learning path on 'recursion' (frame->ground/Feynman->park->resume->apply->stretch spiral-back->consolidate/extract). All gates and the extractor behaved to spec."
-  - "Finding F-1 (fixed): /spec did not handle a missing journal (spec without prior /brainstorm); spec.md now creates the journal at stage: requirements. Minor findings F-2 (retain template budget comments? unspecified) and F-3 (/build plural tasks collapses per-task evidence) logged, not yet actioned."
-  - "Coverage gap: /brainstorm still not dogfooded (entered via /spec). F1 version bump (0.1.0->1.0.0) held until brainstorm verified + a real-project run (F2)."
-  - "Dogfooded /brainstorm on throwaway 'dup-finder': framed/diverged/captured-unknowns/converged, proposed EARS requirements, seeded journal at stage: discovery -> /spec. Behaves to spec. ALL 9 commands + extractor now logic-verified."
-  - "Finding F-4 (fixed): /spec now advances a discovery-stage journal (brainstorm handoff) to requirements; F-1 had only covered the missing-journal case."
-  - "F1 done: bumped plugin.json 0.1.0 -> 1.0.0. v1 shipped (all 9 commands + extractor dogfood-verified). Single bump per versioning rule."
-  - "Started feature #2 checklist-review-gate as v1.1 (blocking OQ resolved: v1.1, bump first). /brainstorm done; proceeding to /spec. This is the F2 real-project dogfood (compass on compass)."
-  - "Versioning policy post-1.0: hold 1.0.0 until compass is installed and in use as an actual plugin; then bump per released change (semver). No speculative bumps while repo-only. Feature #2 shipped without a bump accordingly; CLAUDE.md Versioning + De-contextualization sections refreshed."
-  - "Phase C committed (00553e3)."
-  - "D2 stage behaviors embedded inside /learn (learn.md Stages section) rather than a separate artifact; D4 no-vault degradation spans learn.md consolidate + retro.md skip."
-  - "All 9 planned commands now authored (init, vault-init, status, brainstorm, spec, build, retro, learn, park). Remaining: E1 extractor subagent + E2/E3 bridge + E4 convention enforcement."
-  - "Phase B committed (661ab23)."
-  - "C4 open-questions gating factored into shared/command-runtime.md Gates section (cross-cutting, not a command)."
-  - "C5 /retro authored but its extraction batch depends on the extractor subagent (E1, Phase E); command handles E1-absence by listing candidates manually + nudging. Marked done* in tasks.md."
-  - "Phase A committed (61ce156)."
-  - "Cross-cutting command behavior (uninitialized preflight B2, model-hint tips B5) factored into shared/command-runtime.md; command files reference it rather than repeating. New shared/ dir."
-  - "/status open_question wording: parked items read from tracker flag (set by /park, Phase D) — noted, not blocking."
-  - "tasks.md approved + committed (b0bc384); began implementation Phase A."
-  - "Directory homes: templates/ = the 8 DELIV-1 templates only; schemas/ = tracker+config (NOT templates, per DELIV-1 wording); paths/ = path abstraction + concrete path defs."
-  - "Removed templates/.gitkeep and docs/adr/.gitkeep now that those dirs hold real files."
-  - "Requirements.md approved as-is at review gate; advanced stage requirements -> design."
-  - "ADRs approved + committed (a28181a); advanced stage design -> tasks."
-  - "tasks.md organized in 6 phases (A scaffold, B plumbing cmds, C sdlc, D learning, E bridge+extractor, F dogfood) mapping build-order steps 4-7; every req ID traced to >=1 task."
-  - "Wrote 4 ADRs: 001 vaults-as-config, 002 two-path+bridge, 003 artifact-layout-under-docs (was decisions_log/CLAUDE.md only; now durable ADR), 004 extraction-batched-subagent. Plan named only 001/002; 003/004 added as load-bearing decisions tasks depend on."
-  - "Repo root IS the plugin (marketplace layout: .claude-plugin/plugin.json + commands/agents/templates at root)."
-  - "Commit at gates, asking first (per two-repos rule)."
-  - "Session 1 scope = bootstrap + requirements draft, stop at human review gate."
-  - "Renamed per-feature state file pipeline.yaml -> journal.yaml (chronological record of position + decisions, not just a stage pipeline)."
-  - "Versioning: hold plugin.json at 0.1.0 through v1 dev; single jump to 1.0.0 when full v1 dogfood-verified."
-  - "Artifact layout (structure B, confirmed): ALL feature artifacts live under docs/ (not .claude/). Per-feature files at docs/specs/<feature>/ (journal.yaml, requirements.md, tasks.md, retro.md); ADRs project-wide at docs/adr/adr-NNN-slug.md. docs/ stays open for other categories (guides/, api/). Repo .claude/ holds no state."
-  - "learning.yaml location: docs/learning/<concept>/learning.yaml (mirrors docs/specs/<feature>/) when learning runs inside a project. Keeps transient round state OUT of the vault (vault stays de-contextualized; only extracted concept note + .tracker.yaml entry flow in)."
+  - "Repo root IS the plugin (marketplace layout: .claude-plugin/ + commands/agents/templates at root)."
+  - "Directory homes: templates/ = the 8 deliverable templates only; schemas/ and paths/ separate."
+  - "Cross-cutting behaviour lives in shared/ and is referenced by commands, never duplicated."
+  - "Versioning: hold 1.0.0 until installed and in use; then bump per released change."
+  - "learning.yaml lives at docs/learning/<concept>/ in-project, keeping round state out of the vault."
+  - "captain-in-charge landed as a core principle (shared/principles.md), not a feature or command."
+  - "Cleanup: deleted shipped features' spec folders; docs/ down from 54% to 45% of repo."
+  - "Added budgets for tasks.md and journal decisions_log; full table in shared/conventions.md."
 
 learning_goals:
   - concept: claude-code-plugin-architecture
@@ -91,25 +52,9 @@ open_questions:
     raised_at: planning
     blocking: false
     resolved: proposed  # draft lives in this repo's CLAUDE.md; confirm before wiring into /compass-init
-  - q: delete COMPASS-PLAN.md once superseded by requirements.md + ADRs + tasks
-    raised_at: bootstrap
-    blocking: false
-    resolved: "done — deleted after Phase E; requirements.md + ADRs + tasks.md fully supersede it. CLAUDE.md source-of-truth repointed to those three."
-  - q: should generated artifacts retain the template budget HTML comment, or strip it? (finding F-2; compass's own artifacts kept it, wc-lite dropped it)
-    raised_at: dogfood
-    blocking: false
-    resolved: null
-  - q: should /build encourage one-task-at-a-time so per-task evidence stays granular? (finding F-3; plural "next task(s)" let the dogfood build all 4 at once)
-    raised_at: dogfood
-    blocking: false
-    resolved: null
-  - q: pick a first real project to dogfood on (task F2). trading-screener was a plan placeholder; no project chosen yet — decide at Phase F.
-    raised_at: tasks
-    blocking: false
-    resolved: null
-  - q: where does learning.yaml live when /learn runs standalone (no project repo)? candidates — global ~/.claude/compass/learning/<concept>/ or the vault. resolve when learning path is built (build-order step 5)
+  - q: where does learning.yaml live when /learn runs standalone, with no project repo?
     raised_at: planning
     blocking: false
     resolved: null
 
-next_action: v1 SHIPPED (plugin.json 1.0.0, F1 done). F2 in progress = dogfooding feature #2 (checklist-review-gate, v1.1) on this repo. Feature #1 retro can capture F-2/F-3 + v1.1 backlog.
+next_action: v1 shipped and installable. Backlog holds candidate work; no feature in flight.

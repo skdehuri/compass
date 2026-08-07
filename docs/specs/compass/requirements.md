@@ -1,7 +1,7 @@
 <!-- Budget: EARS bullets only. No prose paragraphs. One requirement per bullet.
      EARS forms: ubiquitous "shall"; event "When…, shall"; state "While…, shall";
      unwanted "If…, then shall"; optional "Where…, shall". System = compass.
-     Source: COMPASS-PLAN.md. Ambiguities -> open_questions in journal.yaml, not decided here. -->
+     Ambiguities -> open_questions in journal.yaml, not decided here. -->
 
 # Compass — requirements (EARS)
 

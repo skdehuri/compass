@@ -15,8 +15,9 @@ tasks:
   current: []              # task ids in flight
   completed: []            # short past-tense lines
 
-decisions_log:             # big decision -> "see adr-NNN"; small -> one line
-  - "<decision>"
+decisions_log:             # BUDGET: ≤20 words per entry. Big decision -> "see adr-NNN" and
+  - "<decision>"           # stop; the ADR holds the reasoning. Small -> one short line.
+                           # Not a narrative — if an entry needs a paragraph, it needs an ADR.
 
 learning_goals:            # present -> enforces the learning gate at verify (PATH-11)
   - concept: <concept-slug>
