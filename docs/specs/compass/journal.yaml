@@ -52,6 +52,8 @@ decisions_log:
 
   - "Consistency audit: fixed compass-init description, stale B1 task, and missing pattern budget in CONV-4."
 
+  - "Bumped 1.0.0 -> 1.1.0: four commands, two agents, pattern type since install. Policy now active."
+
 learning_goals:
   - concept: claude-code-plugin-architecture
     why: building compass requires understanding plugin manifest, commands, agents, templates layout
