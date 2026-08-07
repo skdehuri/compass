@@ -14,6 +14,11 @@
   would gain nothing from a diagram; checklist-review-gate's flow (2 actors, 2 loop-backs)
   genuinely needed one.
 
+- **Feature #4 — project-bootstrap (in discovery).** After `/brainstorm`, when no existing
+  project directory is found, offer automatic bootstrap (guided Q&A on language/framework/git,
+  then scaffold dir + git init + minimal boilerplate + `/compass-init`) or manual (today's
+  behavior). See `docs/specs/project-bootstrap/`.
+
 ## Deferred findings (from v1 dogfood)
 
 - **F-2** — should generated artifacts retain the template budget HTML comment, or strip it?

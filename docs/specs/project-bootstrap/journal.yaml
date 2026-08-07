@@ -1,0 +1,37 @@
+feature: project-bootstrap
+entry_path: sdlc
+stage: discovery
+
+artifacts:
+  requirements: docs/specs/project-bootstrap/requirements.md
+  adrs: docs/adr/
+  tasks: docs/specs/project-bootstrap/tasks.md
+
+tasks:
+  current: []
+  completed: []
+
+decisions_log:
+  - "Discovery via /brainstorm. Chose (b): a new command offered at /brainstorm's handoff, separate from discovery itself — keeps exploratory conversation apart from execution (dir creation, git init, possible installs)."
+
+learning_goals: []
+
+open_questions:
+  - q: exact command name/invocation for the new bootstrap command
+    raised_at: discovery
+    blocking: false
+    resolved: null
+  - q: how much boilerplate is "minimal" per stack — a starter file, or invoking a real scaffolding tool (create-vite, npm init, etc.)?
+    raised_at: discovery
+    blocking: false
+    resolved: null
+  - q: does "Claude setup" mean more than /compass-init's existing CLAUDE.md injection — e.g. seeding it with idea-specific context?
+    raised_at: discovery
+    blocking: false
+    resolved: null
+  - q: per-install confirmation for dependency installs, or one confirmation covering the whole automatic path?
+    raised_at: discovery
+    blocking: false
+    resolved: null
+
+next_action: /spec project-bootstrap (formalize proposed requirements)
