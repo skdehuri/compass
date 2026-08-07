@@ -72,7 +72,9 @@ hands by default rather than by setting.
 ## Install
 
 ```bash
-/plugin marketplace add /path/to/compass
+/plugin marketplace add skdehuri/compass
+```
+```bash
 /plugin install compass@compass-marketplace
 ```
 
@@ -80,6 +82,12 @@ Then, in any project:
 
 ```bash
 /compass-init
+```
+
+Working on compass itself? Point the marketplace at your clone instead, so it tracks your edits:
+
+```bash
+/plugin marketplace add /path/to/your/compass
 ```
 
 ### Updating
