@@ -1,7 +1,6 @@
-<!-- EARS bullets only. System = compass. PROPOSED (discovery draft, /brainstorm output).
-     Formalize + approve at /spec requirements gate. -->
+<!-- EARS bullets only. System = compass. -->
 
-# project-bootstrap — requirements (EARS) — PROPOSED
+# project-bootstrap — requirements (EARS)
 
 ## Handoff from brainstorm
 

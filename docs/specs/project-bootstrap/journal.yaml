@@ -1,6 +1,6 @@
 feature: project-bootstrap
 entry_path: sdlc
-stage: discovery
+stage: build
 
 artifacts:
   requirements: docs/specs/project-bootstrap/requirements.md
@@ -13,6 +13,8 @@ tasks:
 
 decisions_log:
   - "Discovery via /brainstorm. Chose (b): a new command offered at /brainstorm's handoff, separate from discovery itself — keeps exploratory conversation apart from execution (dir creation, git init, possible installs)."
+  - "Requirements approved at gate (9 BOOT/OUT bullets, review:requirements clean). See adr-007 (/compass-new as its own command, reuses /compass-init as final step) and adr-008 (boilerplate = curated recipe list, not generic scaffolding tools; graceful fallback for unsupported stacks)."
+  - "ADRs approved at design gate. tasks.md drafted: N1-N2 command+handoff, N3-N5 recipes+scaffolding, N6 dogfood. All 7 BOOT + both OUT traced. N4 flagged as densest task (watch for F-3-style granularity issue) but kept as one cohesive procedure."
 
 learning_goals: []
 
@@ -20,18 +22,18 @@ open_questions:
   - q: exact command name/invocation for the new bootstrap command
     raised_at: discovery
     blocking: false
-    resolved: null
+    resolved: "/compass-new <name> — see adr-007."
   - q: how much boilerplate is "minimal" per stack — a starter file, or invoking a real scaffolding tool (create-vite, npm init, etc.)?
     raised_at: discovery
     blocking: false
-    resolved: null
+    resolved: "curated recipe list of fixed files compass writes directly, no external generators invoked; unsupported stacks fall back to dir+git+compass-init — see adr-008."
   - q: does "Claude setup" mean more than /compass-init's existing CLAUDE.md injection — e.g. seeding it with idea-specific context?
     raised_at: discovery
     blocking: false
-    resolved: null
+    resolved: "no — reuses /compass-init's existing standing-rules block unchanged, to avoid scope creep — see adr-007 consequences."
   - q: per-install confirmation for dependency installs, or one confirmation covering the whole automatic path?
     raised_at: discovery
     blocking: false
-    resolved: null
+    resolved: "one confirmation for the whole automatic path, not per-package — see adr-007 consequences."
 
-next_action: /spec project-bootstrap (formalize proposed requirements)
+next_action: APPROVAL GATE — human review of tasks.md (review:tasks passed clean); then /build N1
