@@ -193,3 +193,7 @@ document under review, and only the extractor can create vault notes.
   consequences
 - [`docs/backlog.md`](docs/backlog.md) — candidate features and deferred findings
 - [`CLAUDE.md`](CLAUDE.md) — standing rules for working in this repo
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
