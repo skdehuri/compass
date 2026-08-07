@@ -59,8 +59,9 @@ hands by default rather than by setting.
   gate runs.
 - **Bootstraps brand-new projects**: `/brainstorm` an idea with no project yet, and compass can
   scaffold a directory, git, minimal stack boilerplate, and itself in one guided flow.
-- **Extracts what you learn** into a personal vault (concepts + case studies), batched into a
-  single propose-and-approve step at retro or consolidate — never mid-flow.
+- **Extracts what you learn** into a personal vault — concepts (the idea), patterns (the technique
+  plus its code), and case studies (evidence it was used) — batched into a single
+  propose-and-approve step at retro or consolidate, never mid-flow.
 - **Fits into an existing project**: reads your `CLAUDE.md`, linter configs, and wherever your
   decisions already live, and follows them. Compass conventions apply only to files compass
   generates — it never rewrites your rules, and never writes to your `CLAUDE.md`.
@@ -103,14 +104,16 @@ flowchart TD
         stretch --> consolidate[consolidate: recall check]
     end
 
-    retro --> extract[extractor: vault]
+    retro --> extract[extractor]
     consolidate --> extract
     learn -.pause.-> park["/park"]
-    extract --> vault[(learning vault)]
+    extract --> vault[(vault: concepts · patterns · case studies)]
 ```
 
 Before each SDLC document is approved, compass runs it through a checklist review gate — safe
-issues get auto-fixed, everything else is flagged for you to decide.
+issues get auto-fixed, everything else is flagged for you to decide. The gate runs in a *separate*
+context from the one that wrote the document, because the writer knows what it meant and reads
+intent into gaps a stranger would catch.
 
 ## Charting your course
 
@@ -149,6 +152,20 @@ Once you're underway, `/build` continues the work and `/status` shows where ever
 | `/retro` | Verify vs spec, run the learning gate, write a retro, batch extraction |
 | `/learn <concept>` | Start or resume a learning loop for a concept |
 | `/park <concept>` | Pause a learning loop, recorded in the vault tracker |
+
+## Crew
+
+Three subagents do work that benefits from running in its own context. You never invoke them
+directly — commands dispatch them at the right moment.
+
+| Agent | What it does | Why it's separate |
+|---|---|---|
+| **reviewer** | Runs a review gate on a generated document — evaluates its checklist, applies safe auto-fixes, flags the rest | The context that wrote a document is the worst one to judge it. Fresh eyes see only what's on the page |
+| **scout** | Surveys an existing project before `/compass-init` writes anything — its rules, code style, naming in practice, where docs live | A focused read-only sweep, and its findings decide what compass adopts instead of its own defaults |
+| **extractor** | Decomposes finished work into concept, pattern, and case-study notes for the vault | Different conventions from building, and a hard boundary: it writes only to the vault, never to product code |
+
+Each is scoped to the tools it actually needs — scout is read-only, reviewer can edit only the
+document under review, and only the extractor can create vault notes.
 
 ## Learn more
 
