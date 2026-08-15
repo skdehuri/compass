@@ -17,6 +17,8 @@ tasks:
   completed:
     - A1 — tracker schema extended: group, domain, sessions, reviews; no confidence field
     - A2 — snippet + resource templates and checklists; budgets added to conventions
+    - A3 — concept checklist now asks whether a note is really a gotcha section
+    - A4 — any-tier model hint moved from status to compass and review
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -47,5 +49,9 @@ open_questions:
     raised_at: design
     blocking: false
     resolved: null
+  - q: Is the any tier right for /review? It generates quiz questions and runs the deferred review gate, which is closer to HINT-3 work than to the status snapshot it inherited the hint from.
+    raised_at: build
+    blocking: false
+    resolved: null
 
-next_action: /build A3 — record in the concept checklist that a gotcha is a section, never a note.
+next_action: /build B1 — the read-merge-write rule for every vault write. Phase A complete.

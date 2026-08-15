@@ -11,9 +11,9 @@
   deps: — · satisfies: STATE-10, STATE-11, STUDY-7, STUDY-8
 - A2 · done · Author snippet and resource note templates with budgets, plus a review checklist for each. → `templates/`, `checklists/`
   deps: — · satisfies: DELIV-4, DELIV-6
-- A3 · todo · Record in the concept checklist that a gotcha is a section, never a separate note. → `checklists/concept.md`
+- A3 · done · Record in the concept checklist that a gotcha is a section, never a separate note. → `checklists/concept.md`
   deps: A2 · satisfies: DELIV-5
-- A4 · todo · Move the any-tier model hint from `status` to `compass` and `review`. → `schemas/config.yaml`
+- A4 · done · Move the any-tier model hint from `status` to `compass` and `review`. → `schemas/config.yaml`
   deps: — · satisfies: HINT-6
 
 ## Phase B — vault co-ownership

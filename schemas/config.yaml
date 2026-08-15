@@ -16,4 +16,4 @@ model_hints:                 # capability tiers, NOT model names (HINT-1)
   # never auto-switched (HINT-2).
   strong: [brainstorm, requirements, design, retro, extract, ground, stretch, risky]
   mid: [build, apply]
-  any: [status]
+  any: [compass, review]

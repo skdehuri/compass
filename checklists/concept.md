@@ -11,3 +11,4 @@
 ## judgment
 - [judgment] Does the note stand alone — no session references, context left to the case study?
 - [judgment] Is this a genuine concept atom, not a feature masquerading as a concept?
+- [judgment] Is this a concept, or a gotcha that belongs as a section inside an existing concept note? — ref: DELIV-5
