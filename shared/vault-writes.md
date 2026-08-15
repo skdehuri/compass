@@ -44,17 +44,29 @@ captain has grown past its budget is not a defect to silently trim — surface i
 The vault is its own git repo (CONV-6). Where two writers disagree, that history is the recovery
 path — which is why compass asks before committing to a vault rather than committing as it writes.
 
+## Merge conservatively before considering a halt (OWN-3)
+
+Most divergence is **not** lossy. Resolve these in place, without stopping, and say what happened
+in the command's report:
+
+- **A section was renamed or removed** — append the change as a new section at the end rather than
+  hunting for where it used to go.
+- **The note moved or was renamed** — re-find it by its frontmatter `name`, use it, and repoint the
+  tracker's `note` path.
+- **A tracker entry was hand-edited** — the captain's value stands. Compass updates only what its
+  own change requires (typically `last_touched`) and leaves the rest.
+
+Stopping on any of these would push vault maintenance back onto the captain, which is the work
+compass exists to absorb.
+
 ## When a merge is not safe (OWN-3)
 
-A write is **unmergeable** when applying it would lose or contradict content already on disk:
+Halt only where compass cannot establish **what the note is**, or would write something **false**:
 
-- the section compass meant to update has been renamed or removed;
-- the note has moved, been renamed, or no longer exists at its tracker path;
 - frontmatter no longer parses, so the note's identity cannot be established;
-- a tracker entry has been hand-edited in a way the intended change would overwrite;
 - the note already states something the change contradicts.
 
-On any of these, compass **abandons that file's write entirely** — never a partial write, never a
+On either, compass **abandons that file's write entirely** — never a partial write, never a
 best-guess reconciliation (OUT-8) — and presents:
 
 1. the file path,
@@ -70,5 +82,5 @@ The stop is **per file, not per command.** A command writing several notes compl
 that merges cleanly, collects the conflicts, and presents them together at the end — one note in
 conflict does not discard the session's other work.
 
-The command reports what was written and what was held back, and finishes with the vault in a
-state the captain can act on. Nothing is left half-written.
+The command reports what was written, what was merged conservatively, and what was held back, and
+finishes with the vault in a state the captain can act on. Nothing is left half-written.

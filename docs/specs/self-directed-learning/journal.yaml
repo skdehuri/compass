@@ -21,6 +21,7 @@ tasks:
     - A4 — any-tier model hint moved from status to compass and review
     - B1 — shared/vault-writes.md: read-merge-write, plus the ban on restructuring
     - B2 — unmergeable-write definition, halt-and-present, per-file stop scope
+    - B2a — halt narrowed to two triggers; three divergences now merge conservatively
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -38,6 +39,7 @@ decisions_log:
   - "extractor.md now applies vault-writes.md; an unreferenced rule binds nothing"
   - "command-runtime.md any-tier line corrected to HINT-6; it duplicated config.yaml in prose"
   - "OWN-3's stop scoped per file, not per command; one conflict must not discard a batch"
+  - "Halt narrowed: renamed section, moved note, hand-edited entry all resolve without losing content"
 
 learning_goals: []
 
