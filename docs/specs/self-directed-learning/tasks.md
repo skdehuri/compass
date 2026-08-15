@@ -48,9 +48,9 @@
   deps: D1, B3 · satisfies: STUDY-4
 - D4 · done · Record the external source on the note and mark compass-supplied material distinctly from the captain's. → `commands/capture.md`, `templates/concept.md`
   deps: D1, A2 · satisfies: STUDY-5, STUDY-6
-- D5 · todo · `/review [subject]`: surface stale and unpracticed concepts, test recall from vault material only, update status and last-touched, run the deferred review gate over recent notes. → `commands/review.md`
+- D5 · done · `/review [subject]`: surface stale and unpracticed concepts, test recall from vault material only, update status and last-touched, run the deferred review gate over recent notes. → `commands/review.md`
   deps: A1, C2 · satisfies: CMD-17, STUDY-12, STUDY-13, STUDY-14, STUDY-17
-- D6 · todo · Record reported study time and topics as a tracker session entry. → `commands/review.md`
+- D6 · done · Record reported study time and topics as a tracker session entry. → `commands/review.md`
   deps: A1, D5 · satisfies: STUDY-15
 
 ## Phase E — withdrawals and cleanup

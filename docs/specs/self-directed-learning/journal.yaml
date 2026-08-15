@@ -32,6 +32,8 @@ tasks:
     - D2 — explicit destination and type hints override derived filing
     - D3 — name-match updates the existing note; repeat captures write nothing
     - D4 — source frontmatter, and a Beyond the source section for compass-supplied material
+    - D5 — /review: stale and thin surfacing, recall from vault only, outcome recorded
+    - D6 — study sessions appended to the tracker
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -56,6 +58,8 @@ decisions_log:
   - "learning.yaml gains last_touched; CMD-19 presumed a date the template never carried"
   - "Gotcha hints route into a concept note's Gotchas section; gotcha never becomes a type"
   - "Compass-supplied material sits in its own section, so a wrong model claim stays visible"
+  - "Note-less map entries are not review candidates; nothing to recall from a name"
+  - "Review never raises a status the captain lowered by hand"
 
 learning_goals: []
 
@@ -81,4 +85,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: /build D5 — /review, then D6, then Phase E cleanup.
+next_action: /build E1 — withdraw five commands and bump to 2.0.0.
