@@ -35,7 +35,8 @@ compass is feature #1 of its own pipeline. It steers its own construction.
 
 ## Versioning
 
-- `.claude-plugin/plugin.json` holds at **1.0.0** (v1 dogfood-verified) until compass is installed and in use as an actual plugin. From then on, bump on each released change (semver: features → minor, fixes → patch). No speculative bumps while it's repo-only.
+- Bump `.claude-plugin/plugin.json` on each released change, semver: **breaking → major** (a command withdrawn or renamed, a state file whose old form no longer loads), **features → minor**, **fixes → patch**. No speculative bumps.
+- Keep the `description` in `plugin.json` and `.claude-plugin/marketplace.json` identical, and update both when a release changes what compass is for — a stale description is the most visible thing a user reads.
 
 ## Two repos, two histories
 

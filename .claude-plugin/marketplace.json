@@ -7,7 +7,7 @@
     {
       "name": "compass",
       "source": "./",
-      "description": "Steers personal-project work through SDLC stages and runs a parallel learning loop that extracts reusable concepts into an Obsidian-compatible vault."
+      "description": "Steers personal-project work through SDLC stages, runs a guided learning loop, and keeps a self-directed knowledge vault in Obsidian-compatible markdown."
     }
   ]
 }

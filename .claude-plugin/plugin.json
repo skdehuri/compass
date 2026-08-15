@@ -1,13 +1,15 @@
 {
   "name": "compass",
   "version": "2.0.0",
-  "description": "Steers personal-project work through SDLC stages and runs a parallel learning loop that extracts reusable concepts into an Obsidian-compatible vault.",
+  "description": "Steers personal-project work through SDLC stages, runs a guided learning loop, and keeps a self-directed knowledge vault in Obsidian-compatible markdown.",
   "author": {
     "name": "Swaraj Dehuri"
   },
   "keywords": [
     "sdlc",
     "learning",
+    "knowledge-base",
+    "notes",
     "workflow",
     "obsidian",
     "spec-driven"
