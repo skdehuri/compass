@@ -55,13 +55,13 @@
 
 ## Phase E — withdrawals and cleanup
 
-- E1 · todo · Delete `/compass-init`, `/compass-new`, `/compass-vault-init`, `/status`, `/park`; bump `plugin.json` to 2.0.0. → `commands/`, `.claude-plugin/plugin.json`
+- E1 · done · Delete `/compass-init`, `/compass-new`, `/compass-vault-init`, `/status`, `/park`; bump `plugin.json` to 2.0.0. → `commands/`, `.claude-plugin/plugin.json`
   deps: C1a, C1b, C1c, C2, C3 · satisfies: CMD-21
-- E2 · todo · Rewrite every reference to a withdrawn command in `shared/command-runtime.md`, `commands/capture.md`, `commands/learn.md`, `schemas/tracker.yaml`, `docs/backlog.md`, and the README command table. → repo-wide
+- E2 · done · Rewrite every reference to a withdrawn command in `shared/command-runtime.md`, `commands/capture.md`, `commands/learn.md`, `schemas/tracker.yaml`, `docs/backlog.md`, and the README command table. → repo-wide
   deps: E1 · satisfies: CMD-21
-- E3 · todo · Document the naming rule — one namespaced front door, every other command a bare verb. → `shared/conventions.md`
+- E3 · done · Document the naming rule — one namespaced front door, every other command a bare verb. → `shared/conventions.md`
   deps: E1 · satisfies: CMD-20
-- E4 · todo · `/learn` seeds tracker entries carrying no note instead of creating a roadmap artifact. → `commands/learn.md`
+- E4 · done · `/learn` seeds tracker entries carrying no note instead of creating a roadmap artifact. → `commands/learn.md`
   deps: A1 · satisfies: STUDY-9
-- E5 · todo · State in the extractor prompt that it runs only at retro and consolidate, and that capture never invokes it. → `agents/extractor.md`
+- E5 · done · State in the extractor prompt that it runs only at retro and consolidate, and that capture never invokes it. → `agents/extractor.md`
   deps: B3, D1 · satisfies: STUDY-18

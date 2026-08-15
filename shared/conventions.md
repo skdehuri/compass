@@ -25,6 +25,16 @@ doc came to be, no context addressed to an audience of one. Discussion context b
 the same to someone who wasn't in the room. Detection is mechanical, but removal is content loss —
 so review checklists carry this as `auto:flag`, never `auto:fix` (adr-006).
 
+## Command naming (CMD-20)
+
+**One namespaced command, everything else a bare verb.** `/compass` is the front door — setup,
+survey, and the `new` and `vault` subcommands live behind it. Every other command is named for what
+it does: `/learn`, `/capture`, `/review`, `/feature`, `/fix`, `/spec`, `/build`, `/retro`,
+`/brainstorm`.
+
+New commands take a bare verb or an argument to `/compass`; they do not take a `compass-` prefix.
+Three near-identical prefixed names is what this rule exists to prevent (adr-011).
+
 ## Doc budgets (CONV-4)
 
 Hard limits, not targets. Fill the slots; do not freewrite.

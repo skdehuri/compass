@@ -79,6 +79,10 @@
 
 ## Commands
 
+<!-- CMD-1, CMD-2, CMD-3, CMD-9 and CMD-14 are withdrawn by CMD-21
+     (docs/specs/self-directed-learning/requirements.md, adr-011). Retained as written;
+     feature #1's record is not rewritten. -->
+
 - CMD-1: Compass shall provide `/compass-init` performing per-project setup and global registration.
 - CMD-2: Compass shall provide `/compass-vault-init <path>` scaffolding a vault (folders, tracker, README-MOC, git init).
 - CMD-3: Compass shall provide `/status` reporting active features and stages, learning horizon, stale concepts, parked items, and open questions.

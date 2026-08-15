@@ -7,7 +7,7 @@ vaults:                      # registered vaults (VAULT-1). v1 ships one: learni
     kind: learning           # the vault type; v1 supports learning only (VAULT-2)
     # a vault = path + tracker + extraction-rules + templates; tracker created lazily
 
-projects:                    # registered by /compass-init (INIT-1)
+projects:                    # registered by /compass (INIT-1)
   <project-name>:
     path: <absolute path>
 

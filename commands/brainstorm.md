@@ -15,6 +15,6 @@ Explore `$ARGUMENTS` with the user:
 4. **Converge** — recommend one direction with a one-line rationale.
 5. **End by proposing requirements** — a first EARS-form cut (see `templates/requirements.md`).
 
-**Handoff (BOOT-1, adr-007):** check whether an existing project directory is present (git repo root, or an existing `docs/specs/`). If **yes**, offer `/spec <feature>` to formalize the requirements — today's behavior, unchanged. If **no**, also offer `/compass-new <name>` to bootstrap a fresh project (guided setup → scaffold → lands at `stage: requirements`, ready for `/spec`). Declining either leaves this step's output as-is and creates no files (BOOT-2).
+**Handoff (BOOT-1, adr-007):** check whether an existing project directory is present (git repo root, or an existing `docs/specs/`). If **yes**, offer `/spec <feature>` to formalize the requirements — today's behavior, unchanged. If **no**, also offer `/compass new <name>` to bootstrap a fresh project (guided setup → scaffold → lands at `stage: requirements`, ready for `/spec`). Declining either leaves this step's output as-is and creates no files (BOOT-2).
 
 If this becomes a feature, create `docs/specs/<feature>/journal.yaml` from `templates/journal.yaml` with `entry_path: sdlc`, `stage: discovery`, and the open questions captured above. Do not commit without asking.

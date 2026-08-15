@@ -14,9 +14,8 @@ below govern what it checks.
 ## Preflight: uninitialized repo (INIT-3)
 
 Before any project-scoped command does its work, check for `docs/specs/` at the project root.
-If absent, compass is not initialized here: offer to run `/compass-init`, and stop. **Never error**
-on an uninitialized repo. (Exceptions: `/compass-init` itself, and `/compass-vault-init` which
-targets a vault path, not the project.)
+If absent, compass is not initialized here: offer to run `/compass`, and stop. **Never error**
+on an uninitialized repo. (Exception: `/compass` itself, which *is* initialization.)
 
 ## Model-hint tips (HINT-1..5)
 

@@ -81,7 +81,7 @@ hands by default rather than by setting.
 Then, in any project:
 
 ```bash
-/compass-init
+/compass
 ```
 
 Working on compass itself? Point the marketplace at your clone instead, so it tracks your edits:
@@ -105,7 +105,7 @@ almost always why.
 flowchart TD
     feature["/feature — has a decision"] --> spec
     fix["/fix — has none"] --> build
-    idea([idea, no project yet]) --> brainstorm["/brainstorm"] --> new["/compass-new"] --> spec
+    idea([idea, no project yet]) --> brainstorm["/brainstorm"] --> new["/compass new"] --> spec
 
     subgraph sdlc [SDLC path — each stage: review gate, then approval]
         spec["/spec"] --> stages[requirements → ADRs → tasks]
@@ -123,11 +123,11 @@ flowchart TD
 
     retro --> extract[extractor]
     consolidate --> extract
-    learn -.pause.-> park["/park"]
     extract --> vault[(vault: concepts · patterns · case studies)]
 
-    capture["/capture — from any phase"] -.queued.-> extract
-    capture -.promoted.-> vault
+    capture["/capture — from any phase"] -.in flight.-> extract
+    capture -.otherwise.-> vault
+    review["/review"] --> vault
 ```
 
 Before each SDLC document is approved, compass runs it through a checklist review gate — safe
@@ -145,7 +145,8 @@ You set the heading by picking the command — compass never guesses at it. The 
 | A real choice to make — new capability, a design fork | `/feature <name>` | The full passage: discovery → requirements → ADRs → tasks → build → retro, gated at every step |
 | A bug fix, a tweak, a mechanical refactor | `/fix <description>` | Straight to build. No requirements, no ADRs, no tasks — your description is the requirement |
 | Learning a concept rather than shipping it | `/learn <concept>` | frame → ground → apply → stretch → consolidate, independent of any project |
-| An idea with no project yet | `/brainstorm <idea>` | Discovery, then an offer to scaffold the project with `/compass-new` |
+| Studying from your own sources | `/capture <thing>` | Writes the note straight into the vault. No stages, no gates — you steer |
+| An idea with no project yet | `/brainstorm <idea>` | Discovery, then an offer to scaffold the project with `/compass new` |
 
 Size isn't the test. A 300-line mechanical refactor belongs in `/fix`; a five-line change picking
 between two auth models belongs in `/feature`.
@@ -154,21 +155,21 @@ between two auth models belongs in `/feature`.
 `stage: design` and picks up the full path — the journal carries forward, nothing is lost. Changing
 heading mid-voyage is seamanship, not failure.
 
-Once you're underway, `/build` continues the work and `/status` shows where everything stands.
+Once you're underway, `/build` continues the work and `/compass` shows where everything stands.
 
 **Spotted something worth keeping, mid-anything?** `/capture <thing>` works in any phase — a
 technique you noticed while reading code, an insight during brainstorming, a gap you don't want to
-chase right now. It logs one line and gets out of the way; the real note is written at the next
-extraction batch. Ask for it now and it writes now.
+chase right now. With a feature or a learning round in flight it logs one line and gets out of the way, and the real
+note is written at the next extraction batch. With neither in flight — reading docs on your own —
+it writes the note immediately, because there is no batch coming.
 
 ## Commands
 
 | Command | Does |
 |---|---|
-| `/compass-init` | Set up compass in the current project (reads existing rules, docs scaffold, global registration) |
-| `/compass-new <name>` | Bootstrap a brand-new project — guided setup, then scaffold directory, git, boilerplate, and compass |
-| `/compass-vault-init <path>` | Scaffold a learning vault (folders, tracker, MOC, git init) |
-| `/status` | Active features + stages, learning horizon, stale concepts, parked items, open questions |
+| `/compass [subject]` | The front door — sets up what's missing, or reports where things stand. `/compass <subject>` zooms into one subject's map |
+| `/compass new <name>` | Bootstrap a brand-new project — guided setup, then scaffold directory, git, boilerplate, and compass |
+| `/compass vault <path>` | Scaffold a learning vault (folders, tracker, MOC, git init) |
 | `/feature <name>` | Start work that carries a decision — walks the full path from discovery to retro |
 | `/fix <description>` | Start work that carries none — straight to build, no spec stages |
 | `/brainstorm <idea>` | Discovery on an idea, ends proposing requirements |
@@ -176,8 +177,8 @@ extraction batch. Ask for it now and it writes now.
 | `/build` | Execute the next task(s), show evidence, update state |
 | `/retro` | Verify vs spec, run the learning gate, write a retro, batch extraction |
 | `/learn <concept>` | Start or resume a learning loop for a concept |
-| `/park <concept>` | Pause a learning loop, recorded in the vault tracker |
-| `/capture <thing>` | Keep something worth keeping, from any phase — queued for the next extraction batch |
+| `/capture <thing>` | Keep something worth keeping — written now while studying, queued while building |
+| `/review [subject]` | What's gone stale, what you can still explain, what needs another pass |
 
 ## Crew
 
@@ -187,7 +188,7 @@ directly — commands dispatch them at the right moment.
 | Agent | What it does | Why it's separate |
 |---|---|---|
 | **reviewer** | Runs a review gate on a generated document — evaluates its checklist, applies safe auto-fixes, flags the rest | The context that wrote a document is the worst one to judge it. Fresh eyes see only what's on the page |
-| **scout** | Surveys an existing project before `/compass-init` writes anything — its rules, code style, naming in practice, where docs live | A focused read-only sweep, and its findings decide what compass adopts instead of its own defaults |
+| **scout** | Surveys an existing project before `/compass` writes anything — its rules, code style, naming in practice, where docs live | A focused read-only sweep, and its findings decide what compass adopts instead of its own defaults |
 | **extractor** | Decomposes finished work into concept, pattern, and case-study notes for the vault | Different conventions from building, and a hard boundary: it writes only to the vault, never to product code |
 
 Each is scoped to the tools it actually needs — scout is read-only, reviewer can edit only the

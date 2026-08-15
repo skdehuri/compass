@@ -19,4 +19,4 @@ Create `docs/specs/<name>/journal.yaml` from `templates/journal.yaml` with `work
 Nothing advances without the captain. If it turns out there is no decision to record after all,
 say so — set `stage: build` and continue as `/fix` would; the journal carries forward.
 
-If no project exists yet, `/brainstorm`'s handoff offers `/compass-new` first (BOOT-1).
+If no project exists yet, `/brainstorm`'s handoff offers `/compass new <name>` first (BOOT-1).

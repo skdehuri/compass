@@ -2,7 +2,7 @@
 
 # ADR-007: `/compass-new` as a distinct command, offered from `/brainstorm`
 
-- Status: accepted
+- Status: superseded in part by ADR-011 — the command is now `/compass new`; the decision to keep project bootstrap distinct from project setup stands
 - Date: 2026-07-18
 
 ## Context

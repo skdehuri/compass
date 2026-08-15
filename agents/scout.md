@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Surveys an existing project and reports its conventions, tooling, and documentation layout so compass can follow them instead of imposing its own. Invoked by /compass-init before anything is written. Read-only.
+description: Surveys an existing project and reports its conventions, tooling, and documentation layout so compass can follow them instead of imposing its own. Invoked by /compass before anything is written. Read-only.
 tools: Read, Grep, Glob
 ---
 
