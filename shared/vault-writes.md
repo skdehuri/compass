@@ -43,3 +43,32 @@ captain has grown past its budget is not a defect to silently trim — surface i
 
 The vault is its own git repo (CONV-6). Where two writers disagree, that history is the recovery
 path — which is why compass asks before committing to a vault rather than committing as it writes.
+
+## When a merge is not safe (OWN-3)
+
+A write is **unmergeable** when applying it would lose or contradict content already on disk:
+
+- the section compass meant to update has been renamed or removed;
+- the note has moved, been renamed, or no longer exists at its tracker path;
+- frontmatter no longer parses, so the note's identity cannot be established;
+- a tracker entry has been hand-edited in a way the intended change would overwrite;
+- the note already states something the change contradicts.
+
+On any of these, compass **abandons that file's write entirely** — never a partial write, never a
+best-guess reconciliation (OUT-8) — and presents:
+
+1. the file path,
+2. what compass intended to write,
+3. what it found instead,
+4. the options it can see.
+
+The captain chooses. Compass does not pick one and report it afterwards.
+
+## Scope of the stop
+
+The stop is **per file, not per command.** A command writing several notes completes every write
+that merges cleanly, collects the conflicts, and presents them together at the end — one note in
+conflict does not discard the session's other work.
+
+The command reports what was written and what was held back, and finishes with the vault in a
+state the captain can act on. Nothing is left half-written.

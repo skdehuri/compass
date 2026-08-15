@@ -20,6 +20,7 @@ tasks:
     - A3 — concept checklist now asks whether a note is really a gotcha section
     - A4 — any-tier model hint moved from status to compass and review
     - B1 — shared/vault-writes.md: read-merge-write, plus the ban on restructuring
+    - B2 — unmergeable-write definition, halt-and-present, per-file stop scope
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -36,6 +37,7 @@ decisions_log:
   - "conventions.md tracker-writes rule corrected to STATE-11; it still said retro/consolidate only"
   - "extractor.md now applies vault-writes.md; an unreferenced rule binds nothing"
   - "command-runtime.md any-tier line corrected to HINT-6; it duplicated config.yaml in prose"
+  - "OWN-3's stop scoped per file, not per command; one conflict must not discard a batch"
 
 learning_goals: []
 
@@ -52,9 +54,13 @@ open_questions:
     raised_at: design
     blocking: false
     resolved: null
+  - q: Should E2 collapse the prose duplications of schema content (tier lists, tracker-write rules) rather than only renaming withdrawn commands? Two have already drifted during Phase A.
+    raised_at: build
+    blocking: false
+    resolved: null
   - q: Is the any tier right for /review? It generates quiz questions and runs the deferred review gate, which is closer to HINT-3 work than to the status snapshot it inherited the hint from.
     raised_at: build
     blocking: false
     resolved: null
 
-next_action: /build B2 — the halt-and-present path for an unmergeable vault file.
+next_action: /build B3 — lift fuzzy-matching out of the extractor onto every vault write.
