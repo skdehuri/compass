@@ -27,9 +27,9 @@
 
 ## Phase C — the front door
 
-- C1a · todo · `/compass` routing: read arguments and environment, take exactly one branch; first-run config and project registration. → `commands/compass.md`
+- C1a · done · `/compass` routing: read arguments and environment, take exactly one branch; first-run config and project registration. → `commands/compass.md`
   deps: A4, B1 · satisfies: CMD-16
-- C1b · todo · `/compass vault <path>`: scaffold a vault, and the offer-a-vault path from any command that would write to one. → `commands/compass.md`
+- C1b · done · `/compass vault <path>`: scaffold a vault, and the offer-a-vault path from any command that would write to one. → `commands/compass.md`
   deps: C1a, A1 · satisfies: CMD-18, VAULT-9
 - C1c · todo · `/compass new <name>`: bootstrap a project — guided setup, scaffold, then registration. → `commands/compass.md`
   deps: C1a · satisfies: CMD-18
