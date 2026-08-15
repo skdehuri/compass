@@ -22,6 +22,7 @@ tasks:
     - B1 — shared/vault-writes.md: read-merge-write, plus the ban on restructuring
     - B2 — unmergeable-write definition, halt-and-present, per-file stop scope
     - B2a — halt narrowed to two triggers; three divergences now merge conservatively
+    - B3 — name-matching lifted from extractor into shared/vault-writes.md
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -65,4 +66,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: /build B3 — lift fuzzy-matching out of the extractor onto every vault write.
+next_action: /build C1 — split it first; the task bundles four behaviours into one build.

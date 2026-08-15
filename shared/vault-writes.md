@@ -44,6 +44,23 @@ captain has grown past its budget is not a defect to silently trim — surface i
 The vault is its own git repo (CONV-6). Where two writers disagree, that history is the recovery
 path — which is why compass asks before committing to a vault rather than committing as it writes.
 
+## Name before you write (STUDY-16)
+
+Before creating any vault note or tracker entry, match the proposed name against what the tracker
+already holds. Fragmentation happens at write time, not at review time — `generator`,
+`generators`, and `python-generator` become three notes in a single reading session otherwise.
+
+Normalize first (CONV-1): lowercase, kebab-case, singular. Then compare against:
+
+- existing tracker keys in `concepts`, `patterns`, `snippets`, and `resources`;
+- the `aliases` frontmatter of existing notes;
+- keys in the same `domain`, which are far likelier to be the same idea than a cross-domain hit.
+
+On a match, **update the existing entry**; do not mint a new key. Where two candidates match about
+equally well, say so and let the captain pick — a wrong merge is harder to undo than a duplicate.
+
+This applies to every vault write. The extractor inherits it rather than owning it (EXTRACT-5).
+
 ## Merge conservatively before considering a halt (OWN-3)
 
 Most divergence is **not** lossy. Resolve these in place, without stopping, and say what happened

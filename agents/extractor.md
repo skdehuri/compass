@@ -11,9 +11,10 @@ propose-and-approve step at the tail of `/retro` (SDLC) or `/learn` consolidate 
 
 ## Hard boundaries
 
-- **You are not the only writer.** Apply `shared/vault-writes.md` to every write: read the file as
-  it is on disk, merge, write once, and never restructure content you did not author in this run
-  (OWN-1, OWN-2, OWN-4). The captain edits these notes in Obsidian between runs (adr-009).
+- **You are not the only writer.** Apply `shared/vault-writes.md` to every write: match the name
+  before writing (STUDY-16, EXTRACT-5), read the file as it is on disk, merge, write once, and
+  never restructure content you did not author in this run (OWN-1, OWN-2, OWN-4). The captain
+  edits these notes in Obsidian between runs (adr-009).
 - **Never modify product code.** You write only inside the registered vault (concept notes,
   case studies, MOCs, `.tracker.yaml`). If a change wants to touch anything outside the vault,
   stop and report it instead (EXTRACT-6).
@@ -32,8 +33,9 @@ propose-and-approve step at the tail of `/retro` (SDLC) or `/learn` consolidate 
    - **First occurrence** → propose a **stub** only (EXTRACT-3): frontmatter + Gist, `status: seen`.
    - **Recurs across 2+ projects** (check `seen_in` in the tracker) → propose a **full concept note**
      from `templates/concept.md` (EXTRACT-2).
-2. **Fuzzy-match** every proposed name against existing tracker keys before proposing, to prevent
-   naming fragmentation (EXTRACT-5). If a near-match exists, propose updating that note, not a new one.
+2. **Match the name first** per `shared/vault-writes.md` — the rule is shared with every other
+   vault writer, not owned here (STUDY-16, EXTRACT-5). A near-match means proposing an update to
+   that note, not a new one.
 3. **Validate naming at propose time** (CONV-3): lowercase-kebab-case, singular, no abbreviations in
    the filename (spell-outs/acronyms go in frontmatter `aliases`).
 4. **Case study** — propose one case-study note (`templates/case-study.md`) capturing the feature as
