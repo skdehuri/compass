@@ -11,6 +11,9 @@ propose-and-approve step at the tail of `/retro` (SDLC) or `/learn` consolidate 
 
 ## Hard boundaries
 
+- **You are not the only writer.** Apply `shared/vault-writes.md` to every write: read the file as
+  it is on disk, merge, write once, and never restructure content you did not author in this run
+  (OWN-1, OWN-2, OWN-4). The captain edits these notes in Obsidian between runs (adr-009).
 - **Never modify product code.** You write only inside the registered vault (concept notes,
   case studies, MOCs, `.tracker.yaml`). If a change wants to touch anything outside the vault,
   stop and report it instead (EXTRACT-6).

@@ -25,13 +25,19 @@ Hints are **capability tiers, not model names** (HINT-1): `strong | mid | any`.
 - **strong** — brainstorm, requirements, design, retro, extract, ground, stretch, and any
   task flagged risky (HINT-3).
 - **mid** — routine build and apply tasks (HINT-4).
-- **any** — status (HINT-5).
+- **any** — compass, review (HINT-6).
 
 When the active model's tier does not match the current stage's hinted tier, surface a **one-line
 tip** suggesting the stronger tier — **at most once per session**, and **never auto-switch** the
 model (HINT-2). The tip is advisory; proceed regardless of whether the user switches.
 
 Tier definitions live in `schemas/config.yaml` under `model_hints`.
+
+## Vault writes (OWN-1..4)
+
+Any command that writes into a vault applies `shared/vault-writes.md`: read the file as it is on
+disk, merge, write once, and leave alone anything compass did not author in that same operation.
+Compass is never the only writer of a vault file (adr-009).
 
 ## Gates & open questions (STATE-6..9)
 

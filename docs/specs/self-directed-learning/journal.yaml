@@ -19,6 +19,7 @@ tasks:
     - A2 — snippet + resource templates and checklists; budgets added to conventions
     - A3 — concept checklist now asks whether a note is really a gotcha section
     - A4 — any-tier model hint moved from status to compass and review
+    - B1 — shared/vault-writes.md: read-merge-write, plus the ban on restructuring
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -33,6 +34,8 @@ decisions_log:
   - "Tracker gained `domain` beside `group`: a note-less entry has no path to derive its subject from"
   - "Vault gains snippets/<domain>/ and resources/<domain>/; VAULT-6's folder list must widen at C1"
   - "conventions.md tracker-writes rule corrected to STATE-11; it still said retro/consolidate only"
+  - "extractor.md now applies vault-writes.md; an unreferenced rule binds nothing"
+  - "command-runtime.md any-tier line corrected to HINT-6; it duplicated config.yaml in prose"
 
 learning_goals: []
 
@@ -54,4 +57,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: /build B1 — the read-merge-write rule for every vault write. Phase A complete.
+next_action: /build B2 — the halt-and-present path for an unmergeable vault file.

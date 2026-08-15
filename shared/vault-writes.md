@@ -1,0 +1,45 @@
+<!-- Shared rule for every write into a vault. Command and agent files reference this instead
+     of repeating it. Satisfies B1 (OWN-1, OWN-2, OWN-4). Rationale: adr-009. -->
+
+# Vault writes — shared behavior
+
+## Compass is not the only writer (OWN-1)
+
+Vault files are **co-edited**. The captain edits notes in Obsidian, by hand, and between compass
+sessions. Compass's own last write is not evidence of what a file contains now (adr-009).
+
+This governs every file under a registered vault — concept, pattern, snippet, resource, and
+case-study notes, MOCs, and `.tracker.yaml`. It does **not** govern project artifacts under
+`docs/`, which compass does own.
+
+## Read, merge, write (OWN-2)
+
+Every vault write is three steps, in order:
+
+1. **Read** the file as it is on disk now — not from memory, not from earlier in the session.
+2. **Merge** the change into that content.
+3. **Write** once.
+
+The read is not an optimization to skip when compass "already knows" the file. Content read early
+in a session may be stale by the time it is written: a command that read `.tracker.yaml` at its
+start reads it again before updating it.
+
+For `.tracker.yaml` this is the single read-modify-write STATE-11 already requires. The rule here
+extends it to notes.
+
+## Leave alone what you did not just write (OWN-4)
+
+When updating a note, **add to it; do not restructure it.**
+
+- Preserve the captain's wording, headings, and section order, even where a template would prefer otherwise.
+- Never normalize a note into template shape as a side effect of an unrelated update.
+- Do not renumber, re-sort, or reflow content that was already there.
+
+**Template budgets (CONV-4) apply at authoring time, not as ongoing enforcement.** A note the
+captain has grown past its budget is not a defect to silently trim — surface it at review
+(STUDY-17) if it matters at all.
+
+## Recovery
+
+The vault is its own git repo (CONV-6). Where two writers disagree, that history is the recovery
+path — which is why compass asks before committing to a vault rather than committing as it writes.
