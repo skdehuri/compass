@@ -5,6 +5,7 @@
 concept: <concept-slug>
 round: 1                    # increments each time the loop is re-entered
 step: frame                # frame | ground | apply | stretch | consolidate
+last_touched: <YYYY-MM-DD>  # stamped every turn; with `step`, derives a paused round (CMD-19)
 
 frame:
   exit_criteria:           # what "done for now" looks like (set at frame, PATH-6)

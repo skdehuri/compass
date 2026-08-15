@@ -167,6 +167,21 @@ what makes the map browsable in Obsidian, where the graph view supplies the pict
 It is a vault write: apply `shared/vault-writes.md` (read, merge, write once; never restructure
 what the captain edited).
 
-### Paused rounds
+### Paused rounds (CMD-19)
 
-<!-- C3 — derived from learning.yaml step + last-touched, not a stored flag (CMD-19). -->
+There is no parked flag and no `/park` command. A paused round is **derived**, the mirror of
+resume being inherent from state (CMD-10):
+
+> a `docs/learning/<concept>/learning.yaml` whose `step` is not `consolidate`, and whose
+> `last_touched` is old relative to the other rounds in play.
+
+Staleness here is relative, as everywhere else — no threshold, no schedule (OUT-1). Report the
+concept, its `step`, and how long it has sat; `/learn <concept>` resumes it from that step.
+
+Two limits, both worth saying rather than hiding:
+
+- **A finished-feeling round still reads as paused** until it reaches `consolidate`. That is the
+  cost of deriving rather than storing; running `/learn` and consolidating clears it.
+- **Rounds outside a project are invisible here.** `learning.yaml` is only persisted under a
+  project (STATE-3); a round run with no project has no state to find, and none to resume from
+  either.

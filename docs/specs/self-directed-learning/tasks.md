@@ -35,7 +35,7 @@
   deps: C1a · satisfies: CMD-18
 - C2 · done · `/compass` survey mode: whole-vault report and `<subject>` scoped report, extent never percentage, subject map rendered on demand and as a MOC. → `commands/compass.md`
   deps: C1a, A1 · satisfies: CMD-16, STUDY-10, STUDY-11
-- C3 · todo · Derive parked-loop reporting from `learning.yaml` step plus last-touched date. → `commands/compass.md`
+- C3 · done · Derive parked-loop reporting from `learning.yaml` step plus last-touched date. → `commands/compass.md`
   deps: C2 · satisfies: CMD-19
 
 ## Phase D — capture and review
