@@ -33,6 +33,50 @@ just read, and deferring it only risks losing it.
    the entry takes its place on the subject map (STUDY-7).
 5. **Report in one line** — what was written, and where.
 
+### When the captain names the destination (STUDY-3)
+
+An explicit instruction **overrides the derived filing**. Do not re-derive it, and do not
+second-guess it:
+
+| Said | Effect |
+|---|---|
+| "as a snippet" / "as a resource" | fixes the type; skip type inference |
+| "under python" | fixes the `domain` |
+| "under python, async" | fixes `domain` and `group` |
+| "as a python gotcha" | see below |
+
+A named `domain` or `group` that does not exist yet is **created**. Capture is a write; only the
+survey reports an unknown subject rather than making one (§ Survey in `/compass`).
+
+**Gotcha is not a type.** "Save this as a gotcha" means find the concept note it belongs to — or
+write one — and add the point to its `## Gotchas` section (DELIV-5). If the concept is ambiguous,
+ask which one rather than minting a note named for the gotcha.
+
+Where a hint would create a second note for something name-matching already found under a different
+type, say so and let the captain choose (STUDY-16). An explicit instruction outranks inference, not
+the captain's own existing note.
+
+### Updating instead of duplicating (STUDY-4)
+
+Where name-matching finds an existing note, **update it**. Creating a near-duplicate is the failure
+this prevents.
+
+- Put the new material in the section it belongs to. Where none fits, append a new one — do not
+  reshape the note to make room (OWN-4).
+- Where the note **already says this**, say so and write nothing. Capturing the same idea twice is
+  common while reading; appending it twice is not useful.
+- "Add this to my generators note" skips matching and goes straight there. Where that note does not
+  exist, say so and offer to write it rather than silently creating something adjacent.
+
+### Recording where it came from (STUDY-5, STUDY-6)
+
+Reading from an external source, put the URL in the note's `source` frontmatter. It is what lets
+`/review` send you back to the original rather than to your paraphrase of it.
+
+Material compass supplies **beyond** what the captain brought goes in its own `## Beyond the
+source` section — never blended into the captain's text. If the model is wrong, that is the part to
+distrust, and it must be visible as such. Where compass adds nothing, the section does not appear.
+
 ### No review gate here (STUDY-17)
 
 Capture does **not** run `review:<artifact>`. REVIEW-1 binds a stage that produces an artifact

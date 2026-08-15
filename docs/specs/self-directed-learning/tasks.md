@@ -42,11 +42,11 @@
 
 - D1 · done · `/capture` writes the note immediately outside a feature or round, and runs no review gate. → `commands/capture.md`
   deps: B1, B3 · satisfies: STUDY-1, STUDY-2, STUDY-17, EXTRACT-7
-- D2 · todo · Honour an explicit destination or note type instead of re-deriving the filing. → `commands/capture.md`
+- D2 · done · Honour an explicit destination or note type instead of re-deriving the filing. → `commands/capture.md`
   deps: D1 · satisfies: STUDY-3
-- D3 · todo · Update an existing note rather than creating a duplicate when captured material matches one. → `commands/capture.md`
+- D3 · done · Update an existing note rather than creating a duplicate when captured material matches one. → `commands/capture.md`
   deps: D1, B3 · satisfies: STUDY-4
-- D4 · todo · Record the external source on the note and mark compass-supplied material distinctly from the captain's. → `commands/capture.md`, `templates/concept.md`
+- D4 · done · Record the external source on the note and mark compass-supplied material distinctly from the captain's. → `commands/capture.md`, `templates/concept.md`
   deps: D1, A2 · satisfies: STUDY-5, STUDY-6
 - D5 · todo · `/review [subject]`: surface stale and unpracticed concepts, test recall from vault material only, update status and last-touched, run the deferred review gate over recent notes. → `commands/review.md`
   deps: A1, C2 · satisfies: CMD-17, STUDY-12, STUDY-13, STUDY-14, STUDY-17

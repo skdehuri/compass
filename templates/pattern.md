@@ -7,6 +7,7 @@ domain: <domain>                   # folder is patterns/<domain>/
 concepts: [<concept-slug>]         # concepts this pattern applies
 language: <language or "any">
 status: seen                       # seen | practicing | comfortable | stale
+source: <url or null>              # where it was read, if anywhere (STUDY-5)
 ---
 
 # <Pattern name>

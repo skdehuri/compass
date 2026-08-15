@@ -7,6 +7,7 @@ domain: <domain>                   # folder is concepts/<domain>/
 parents: [<concept-slug>]          # broader concepts (metadata, not folders)
 siblings: [<concept-slug>]         # peers
 status: seen                       # seen | practicing | comfortable | stale
+source: <url or null>              # where it was read, if anywhere (STUDY-5)
 ---
 
 # <Concept name>
@@ -22,6 +23,9 @@ status: seen                       # seen | practicing | comfortable | stale
 
 ## Gotchas
 <1–3 bullets: where it bites, common confusions.>
+
+## Beyond the source
+<optional — material compass supplied rather than the captain (STUDY-6). Omit when there is none.>
 
 ## Evidence
 <links to case-studies that show this concept in action — [[case-study-slug]]>

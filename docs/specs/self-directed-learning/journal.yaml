@@ -29,6 +29,9 @@ tasks:
     - C2 — survey: whole-vault and subject-scoped reports, subject MOC
     - C3 — paused rounds derived from learning.yaml step + last_touched
     - D1 — /capture writes immediately outside a feature or round; review gate dropped
+    - D2 — explicit destination and type hints override derived filing
+    - D3 — name-match updates the existing note; repeat captures write nothing
+    - D4 — source frontmatter, and a Beyond the source section for compass-supplied material
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -51,6 +54,8 @@ decisions_log:
   - "`new` and `vault` reserved as subcommands; a subject cannot take those names"
   - "Survey is read-only except the subject MOC, which VAULT-7 gates at ~3 concepts"
   - "learning.yaml gains last_touched; CMD-19 presumed a date the template never carried"
+  - "Gotcha hints route into a concept note's Gotchas section; gotcha never becomes a type"
+  - "Compass-supplied material sits in its own section, so a wrong model claim stays visible"
 
 learning_goals: []
 
@@ -76,4 +81,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: /build D2 — honour an explicit destination or note type.
+next_action: /build D5 — /review, then D6, then Phase E cleanup.
