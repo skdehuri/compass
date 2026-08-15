@@ -71,6 +71,8 @@ decisions_log:
   - "Feature #1 requirements keep CMD-1/2/3/9/14 as written; CMD-21 withdraws them"
   - "/build amended: run to the end of a phase, then stop before committing"
   - "Extraction skipped at retro: no vault registered (VAULT-3); candidates listed in retro.md"
+  - "Vault scaffolded at ~/vault and registered; first real execution of the spec, ran clean"
+  - "Extraction declined by the captain; the four candidates stand in retro.md for a later batch"
 
 learning_goals: []
 
@@ -96,4 +98,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: Register a vault (/compass vault <path>), then re-run extraction against retro.md's candidates.
+next_action: Feature complete. Use it — /capture while reading, /compass python to see the map. Extraction candidates wait in retro.md.
