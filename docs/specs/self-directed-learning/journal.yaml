@@ -25,6 +25,8 @@ tasks:
     - B3 — name-matching lifted from extractor into shared/vault-writes.md
     - C1a — /compass routing, first run, project setup
     - C1b — /compass vault <path> scaffold, plus the offer-a-vault rule
+    - C1c — /compass new <name> bootstrap branch
+    - C2 — survey: whole-vault and subject-scoped reports, subject MOC
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -45,6 +47,7 @@ decisions_log:
   - "Halt narrowed: renamed section, moved note, hand-edited entry all resolve without losing content"
   - "Vault scaffold widened to five folders: snippets/ and resources/ join VAULT-6's list"
   - "`new` and `vault` reserved as subcommands; a subject cannot take those names"
+  - "Survey is read-only except the subject MOC, which VAULT-7 gates at ~3 concepts"
 
 learning_goals: []
 
@@ -70,4 +73,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: /build C1c — /compass new <name>, the last setup branch.
+next_action: /build C3 — derive paused rounds from learning.yaml; closes Phase C.

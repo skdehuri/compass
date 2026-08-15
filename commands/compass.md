@@ -79,10 +79,94 @@ Where no vault is registered and a command is about to write one, that command o
 fully and extraction is skipped with a one-line nudge (VAULT-3); a learning round finishes and says
 extraction was skipped. Never block on a missing vault.
 
-## New project
+## New project (CMD-18, BOOT-1..7, adr-007)
 
-<!-- C1c — `/compass new <name>`: guided setup, scaffold, then § Project setup. -->
+Creates the project; § Project setup wires compass into one that already exists. This branch runs
+that section as its own final step. Normally reached from `/brainstorm`'s handoff rather than cold.
 
-## Survey
+### 1 · Guided setup (BOOT-3, BOOT-4)
 
-<!-- C2 — whole-vault and subject-scoped reports; extent never percentage (STUDY-10, STUDY-11). -->
+Ask in order, each with a recommended default so nothing blocks on an absent preference:
+
+- **Directory name/location** — default: kebab-case of `<name>` (or the brainstormed idea), in cwd.
+- **Primary language** — infer from the idea where reasonably obvious; otherwise ask.
+- **Package manager / framework** — ask only where the language has a meaningful choice; skip for
+  single-file scripts.
+- **Run `git init`?** — default yes.
+
+The captain may answer all, some, or accept every default outright.
+
+### 2 · Scaffold (BOOT-5, BOOT-6, adr-008)
+
+1. Create the directory. Never write into an existing non-empty directory without confirming.
+2. `git init` if chosen.
+3. Look the chosen language/framework up in `schemas/boilerplate-recipes.yaml` and write that
+   recipe's fixed files. **Where no recipe matches**, say so plainly and fall back to directory plus
+   git only — never invoke an external scaffolding tool (adr-008).
+4. Where the recipe carries an install step, **ask once** before running it — one confirmation for
+   the whole scaffold, not per package (adr-007).
+5. Run § Project setup inside the new directory. It writes no `CLAUDE.md`; that file is the
+   captain's to create (INIT-2).
+
+### 3 · Land at requirements (BOOT-7)
+
+Create `docs/specs/<feature>/journal.yaml` from `templates/journal.yaml` with `entry_path: sdlc`,
+`stage: requirements`, carrying forward whatever requirements `/brainstorm` proposed. Report what
+was created, then offer `/spec <feature>`.
+
+Do not commit without asking (CONV-6).
+
+## Survey (CMD-16, STUDY-10, STUDY-11)
+
+Read-only. Never writes state, with the single exception of the subject MOC below.
+
+### No percentages (STUDY-10)
+
+Report **extent**, never completion. Concepts join the map as they are met, so the denominator
+grows with exploration — a percentage against it falls as the captain learns more, which is honest
+and useless. Say what exists and what is thin:
+
+    concepts mapped · concepts carrying notes · spread across status
+
+### Whole vault — `/compass`
+
+1. **Subjects** — from tracker `domain` values, most recently touched first: concepts mapped,
+   how many carry notes, status spread.
+2. **Active features and stages** — for each `docs/specs/<feature>/journal.yaml`: feature,
+   entry_path, stage, next_action.
+3. **Stale concepts** — relative to the rest of the vault, not on a schedule (STUDY-14, OUT-1).
+4. **Paused learning rounds** — see § Paused rounds.
+5. **Open questions** — across all journals; `blocking: true` entries first and marked.
+
+### One subject — `/compass <subject>`
+
+Group tracker entries for that `domain` by their `group` field. That grouping **is** the subject
+map; there is no roadmap artifact to read (adr-010). Show entries with no note as part of the map —
+they are concepts met but not studied (STUDY-8), not omissions.
+
+    python — 23 concepts mapped, 17 with notes
+
+    language features   generator ✓ · iterator ✓ · decorator ✓
+                        context-manager · descriptor
+                        metaclass ○ · slots ○
+    async               asyncio ○ · coroutine ○ · task ○
+    fundamentals        comprehension ✓ · exception ✓ · scope
+
+    ✓ comfortable   ○ on the map, no note yet
+    stale     generator, comprehension — untouched longest
+    also      4 snippets · 7 resources
+
+An unknown subject is reported as unknown. Never create one here; subjects appear on first capture.
+
+### Subject MOC (STUDY-11, VAULT-7)
+
+Where a subject reaches roughly three or more concepts, and not before, write the same map as
+`concepts/<domain>/README.md` from `templates/moc.md` — links plus one line each (CONV-4). This is
+what makes the map browsable in Obsidian, where the graph view supplies the picture.
+
+It is a vault write: apply `shared/vault-writes.md` (read, merge, write once; never restructure
+what the captain edited).
+
+### Paused rounds
+
+<!-- C3 — derived from learning.yaml step + last-touched, not a stored flag (CMD-19). -->

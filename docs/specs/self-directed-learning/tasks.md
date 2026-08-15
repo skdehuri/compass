@@ -31,9 +31,9 @@
   deps: A4, B1 · satisfies: CMD-16
 - C1b · done · `/compass vault <path>`: scaffold a vault, and the offer-a-vault path from any command that would write to one. → `commands/compass.md`
   deps: C1a, A1 · satisfies: CMD-18, VAULT-9
-- C1c · todo · `/compass new <name>`: bootstrap a project — guided setup, scaffold, then registration. → `commands/compass.md`
+- C1c · done · `/compass new <name>`: bootstrap a project — guided setup, scaffold, then registration. → `commands/compass.md`
   deps: C1a · satisfies: CMD-18
-- C2 · todo · `/compass` survey mode: whole-vault report and `<subject>` scoped report, extent never percentage, subject map rendered on demand and as a MOC. → `commands/compass.md`
+- C2 · done · `/compass` survey mode: whole-vault report and `<subject>` scoped report, extent never percentage, subject map rendered on demand and as a MOC. → `commands/compass.md`
   deps: C1a, A1 · satisfies: CMD-16, STUDY-10, STUDY-11
 - C3 · todo · Derive parked-loop reporting from `learning.yaml` step plus last-touched date. → `commands/compass.md`
   deps: C2 · satisfies: CMD-19
