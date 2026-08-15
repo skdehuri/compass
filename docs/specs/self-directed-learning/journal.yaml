@@ -16,6 +16,7 @@ tasks:
   current: []
   completed:
     - A1 — tracker schema extended: group, domain, sessions, reviews; no confidence field
+    - A2 — snippet + resource templates and checklists; budgets added to conventions
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -28,6 +29,8 @@ decisions_log:
   - "capture.md drops its reviewer-subagent call; review moves to /review — STUDY-17"
   - "Extractor kept unchanged; it decomposes features, capture writes direct — STUDY-18"
   - "Tracker gained `domain` beside `group`: a note-less entry has no path to derive its subject from"
+  - "Vault gains snippets/<domain>/ and resources/<domain>/; VAULT-6's folder list must widen at C1"
+  - "conventions.md tracker-writes rule corrected to STATE-11; it still said retro/consolidate only"
 
 learning_goals: []
 
@@ -45,4 +48,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: /build A2 — snippet and resource templates plus their review checklists.
+next_action: /build A3 — record in the concept checklist that a gotcha is a section, never a note.

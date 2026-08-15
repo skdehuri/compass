@@ -37,6 +37,7 @@ Hard limits, not targets. Fill the slots; do not freewrite.
 | journal `decisions_log` | ≤20 words per entry; big decisions point at an ADR |
 | retro | ½ page, bullets |
 | concept | ½ page · pattern ½ page · case study 1 page · MOC links + 1 line each |
+| snippet | ¼ page · resource ¼ page |
 
 If an entry needs a paragraph, it belongs in an ADR, not in the state file. A document nobody
 finishes reading has failed regardless of how complete it is.
@@ -46,8 +47,9 @@ finishes reading has failed regardless of how complete it is.
 The plugin/project repo and any vault are **separate repos with separate histories**.
 **Never mix commits.** Always **ask before committing** to either.
 
-## Tracker writes (STATE-5)
+## Tracker writes (STATE-11)
 
-`.tracker.yaml` is written **only at retro/consolidate**, and each write is a single
-**read-modify-write** — read the whole tracker, modify in memory, write it back once. No partial
+`.tracker.yaml` is written at **retro, consolidate, immediate capture, and review**, and each
+write is a single **read-modify-write** — read the whole tracker, modify in memory, write it
+back once. No partial
 or concurrent edits (v1 does not engineer concurrency beyond this rule — OUT-5).
