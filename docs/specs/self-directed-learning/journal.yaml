@@ -1,0 +1,46 @@
+# BUDGET: skeleton — fill fields, keep it a state file not a diary.
+# Per-feature state. Lives at docs/specs/<feature>/journal.yaml (STATE-1, STATE-1b).
+# Read on resume; update before ending a turn in which tasks/decisions happened.
+
+feature: self-directed-learning
+entry_path: sdlc
+work_type: feature
+stage: design
+
+artifacts:
+  requirements: docs/specs/self-directed-learning/requirements.md
+  adrs: docs/adr/                    # adr-009, adr-010, adr-011
+  tasks: docs/specs/self-directed-learning/tasks.md
+
+tasks:
+  current: []
+  completed: []
+
+decisions_log:
+  - "Vault is co-owned, not compass-owned — see adr-009"
+  - "Self-directed study is vault operations, not a third path — see adr-010"
+  - "One namespaced front door; five commands removed — see adr-011"
+  - "No roadmap artifact; tracker entries grouped by `group` render the map"
+  - "No confidence field; existing status vocabulary carries depth"
+  - "Gotcha stays a concept-note section; only snippet and resource are new types"
+  - "Fuzzy-matching generalized from extractor to every vault write — STUDY-16"
+  - "capture.md drops its reviewer-subagent call; review moves to /review — STUDY-17"
+  - "Extractor kept unchanged; it decomposes features, capture writes direct — STUDY-18"
+
+learning_goals: []
+
+open_questions:
+  - q: Where does /learn source its proposed concept list for a subject — model knowledge, or a supplied table of contents?
+    raised_at: design
+    blocking: false
+    resolved: null
+  - q: Should the learning path's frame approval gate and ground Feynman gate be softened, or left as-is? Raised while designing this feature; out of its scope.
+    raised_at: discovery
+    blocking: false
+    resolved: null
+  - q: Does removing /status leave the SDLC side without a cheap read-only snapshot, or does /compass cover it fully?
+    raised_at: design
+    blocking: false
+    resolved: null
+
+next_action: Captain approves requirements + adr-009..011, then run /spec self-directed-learning to produce tasks.
