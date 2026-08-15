@@ -1,19 +1,30 @@
-# SCHEMA: .tracker.yaml — the vault's index. NOT one of the 8 templates (DELIV-1).
-# Lives at the vault root. Powers /status horizon, staleness, and the recurs-across-2+-projects
-# rule. Written ONLY at retro/consolidate, as a single read-modify-write (STATE-5).
+# SCHEMA: .tracker.yaml — the vault's index. NOT one of the shipped templates (DELIV-6).
+# Lives at the vault root. Powers /compass horizon, staleness, the subject map, and the
+# recurs-across-2+-projects rule.
+#
+# Written at retro, at consolidate, on immediate capture, and at review — each as a single
+# read-modify-write (STATE-11). Re-read before every write; the captain and Obsidian edit
+# this file too (OWN-1, OWN-2).
+#
+# There is deliberately NO confidence field (OUT-9). `status` carries depth on its own;
+# a second scale would duplicate it and drift.
 
 concepts:
   <concept-slug>:
     status: seen             # seen | practicing | comfortable | stale (STATE-4)
+    domain: <domain>         # the subject, e.g. python — folder is concepts/<domain>/
+    group: <group-slug>      # position on the subject map, e.g. language-features (STUDY-7)
     parents: [<concept-slug>]
     siblings: [<concept-slug>]
     seen_in: [<project-or-feature>]   # drives the recurs rule (2+ -> full note)
     last_touched: <YYYY-MM-DD>        # drives staleness
-    note: concepts/<domain>/<concept-slug>.md   # null until a note exists
+    note: concepts/<domain>/<concept-slug>.md   # null = on the map, not yet studied (STUDY-8)
 
 patterns:
   <pattern-slug>:
     status: seen             # same lifecycle as concepts
+    domain: <domain>
+    group: <group-slug>
     concepts: [<concept-slug>]        # the ideas this technique applies
     language: <language or "any">
     seen_in: [<project-or-feature>]
@@ -25,3 +36,14 @@ case_studies:
     concepts: [<concept-slug>]
     seen_in: <project-or-feature>
     note: case-studies/<case-study-slug>.md
+
+sessions:                    # append-only study log; written at review (STUDY-15)
+  - date: <YYYY-MM-DD>
+    minutes: <integer>
+    concepts: [<concept-slug>]
+    summary: <1 line, what was covered>
+
+reviews:                     # append-only recall log; written at review (STUDY-13)
+  - date: <YYYY-MM-DD>
+    concepts: [<concept-slug>]
+    result: good             # good | shaky | forgotten

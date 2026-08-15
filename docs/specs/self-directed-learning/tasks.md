@@ -7,7 +7,7 @@
 
 ## Phase A — schema and templates
 
-- A1 · todo · Extend `.tracker.yaml`: add `group` to concept entries, add `sessions` and `reviews` indexes; keep the status vocabulary and add no confidence field. → `schemas/tracker.yaml`
+- A1 · done · Extend `.tracker.yaml`: add `group` to concept entries, add `sessions` and `reviews` indexes; keep the status vocabulary and add no confidence field. → `schemas/tracker.yaml`
   deps: — · satisfies: STATE-10, STATE-11, STUDY-7, STUDY-8
 - A2 · todo · Author snippet and resource note templates with budgets, plus a review checklist for each. → `templates/`, `checklists/`
   deps: — · satisfies: DELIV-4, DELIV-6
