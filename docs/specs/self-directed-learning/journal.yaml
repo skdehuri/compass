@@ -28,6 +28,7 @@ tasks:
     - C1c — /compass new <name> bootstrap branch
     - C2 — survey: whole-vault and subject-scoped reports, subject MOC
     - C3 — paused rounds derived from learning.yaml step + last_touched
+    - D1 — /capture writes immediately outside a feature or round; review gate dropped
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -75,4 +76,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: /build D1 — /capture writes immediately outside a feature or round.
+next_action: /build D2 — honour an explicit destination or note type.

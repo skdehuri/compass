@@ -1,36 +1,58 @@
 ---
-description: Capture something worth keeping — from any phase, without breaking flow. Queues it for the next extraction batch.
+description: Keep something worth keeping — written now while you're studying, queued while you're building.
 argument-hint: "<what to keep>"
 ---
 
 # /capture <what to keep>
 
-Grab an insight, a technique, or a gap the moment it surfaces — during brainstorming, spec, build,
-learning, or a plain discussion (CMD-15). Apply `shared/command-runtime.md`.
+Grab an insight, a technique, or a gap the moment it surfaces — while brainstorming, building,
+learning, or reading on your own (CMD-15). Apply `shared/command-runtime.md`, and
+`shared/vault-writes.md` for every write that lands in the vault.
 
-**Default: capture a candidate, not a note.** One line, no interruption, no vault write. The real
-note gets written at the next extraction batch, when the full picture is there (EXTRACT-1).
+## What happens depends on what is in flight
 
-## Where the candidate goes
+| In flight | Behaviour |
+|---|---|
+| A feature — `docs/specs/<feature>/journal.yaml` | queue a candidate for that feature's retro batch |
+| A learning round — `docs/learning/<concept>/learning.yaml` | queue a candidate on that round |
+| Neither | **write the note now** (STUDY-1, STUDY-2, EXTRACT-7) |
 
-Whichever state file is at hand — do not create one for this:
+Batching exists so extraction can see a finished feature whole and decompose it into concept atoms
+(EXTRACT-1, adr-004). Reading a doc page has no batch coming — the whole picture *is* the paragraph
+just read, and deferring it only risks losing it.
 
-1. A feature in flight → `open_questions`-style entry in its `docs/specs/<feature>/journal.yaml`
-2. A learning round → its `docs/learning/<concept>/learning.yaml`
-3. Neither → a `status: seen` entry straight in the vault `.tracker.yaml`, note `null`
+## Writing now
 
-Record what it is and one line of why it's worth keeping. Note the kind — concept, pattern, or gap
-— so the extractor knows what to propose later.
+1. **Match the name first** — `shared/vault-writes.md` § Name before you write (STUDY-16). A
+   near-match means updating that note, not minting a second key.
+2. **Choose the type** — concept, pattern, snippet, or resource. Where it is genuinely a gotcha,
+   it belongs as a section inside a concept note, not as its own (DELIV-5).
+3. **Write it** from the matching template, into `<type>/<domain>/`. Folders appear lazily
+   (VAULT-6).
+4. **Update `.tracker.yaml`** — one read-modify-write (STATE-11), carrying `domain` and `group` so
+   the entry takes its place on the subject map (STUDY-7).
+5. **Report in one line** — what was written, and where.
 
-## Promote it now
+### No review gate here (STUDY-17)
 
-If the captain asks for the note itself — or **when no batch is coming**, as in a standalone
-discussion with no feature — write it immediately instead. Use `templates/concept.md` or
-`templates/pattern.md`, run it through the `reviewer` subagent, and update `.tracker.yaml`.
+Capture does **not** run `review:<artifact>`. REVIEW-1 binds a stage that produces an artifact
+before that stage's approval gate; capture is neither a stage nor gated. The checklist still runs —
+later, over recently-written notes, at `/review`.
 
-Say which happened in one line: queued, or written.
+The gate exists so compass does not review its own writing (REVIEW-9). Here the content is largely
+the captain's own words, and a subagent spawn per note is the slowest part of a flow whose whole
+point is not interrupting the reading.
+
+## Queueing a candidate
+
+One line, no vault write, no interruption. Record what it is, one line of why it is worth keeping,
+and its kind — concept, pattern, or gap — so the extractor knows what to propose later (EXTRACT-1).
+It goes on whichever state file is already at hand; never create one for this.
+
+Where the captain asks for the note itself rather than a candidate, write it now instead, following
+§ Writing now (BRIDGE-5).
 
 ## No vault
 
-Offer `/compass-vault-init <path>`. If declined, keep the candidate in the local state file and
-say extraction is skipped (VAULT-3). Never block on a missing vault.
+Offer `/compass vault <path>` (VAULT-9). Declining is not an error: keep the candidate in the local
+state file, say extraction is skipped, and carry on (VAULT-3).
