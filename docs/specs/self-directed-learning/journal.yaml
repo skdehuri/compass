@@ -5,7 +5,7 @@
 feature: self-directed-learning
 entry_path: sdlc
 work_type: feature
-stage: design
+stage: tasks
 
 artifacts:
   requirements: docs/specs/self-directed-learning/requirements.md
@@ -43,4 +43,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: Captain approves requirements + adr-009..011, then run /spec self-directed-learning to produce tasks.
+next_action: Captain approves tasks.md, then /build starts at A1.
