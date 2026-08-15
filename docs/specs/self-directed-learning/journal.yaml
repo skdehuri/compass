@@ -5,12 +5,13 @@
 feature: self-directed-learning
 entry_path: sdlc
 work_type: feature
-stage: build
+stage: retro
 
 artifacts:
   requirements: docs/specs/self-directed-learning/requirements.md
   adrs: docs/adr/                    # adr-009, adr-010, adr-011
   tasks: docs/specs/self-directed-learning/tasks.md
+  retro: docs/specs/self-directed-learning/retro.md
 
 tasks:
   current: []
@@ -39,6 +40,7 @@ tasks:
     - E3 — command naming rule recorded in conventions
     - E4 — /learn seeds tracker entries instead of a roadmap artifact
     - E5 — extractor states it runs only at retro and consolidate
+    - retro — verified 36/36 requirements; retro.md written; extraction skipped, no vault
 
 decisions_log:
   - "Vault is co-owned, not compass-owned — see adr-009"
@@ -68,6 +70,7 @@ decisions_log:
   - "adr-007 marked superseded in part, not rewritten; ADR history stays as written (CONV-2)"
   - "Feature #1 requirements keep CMD-1/2/3/9/14 as written; CMD-21 withdraws them"
   - "/build amended: run to the end of a phase, then stop before committing"
+  - "Extraction skipped at retro: no vault registered (VAULT-3); candidates listed in retro.md"
 
 learning_goals: []
 
@@ -93,4 +96,4 @@ open_questions:
     blocking: false
     resolved: null
 
-next_action: Captain reviews the staged change and decides on the commit; then /retro.
+next_action: Register a vault (/compass vault <path>), then re-run extraction against retro.md's candidates.
